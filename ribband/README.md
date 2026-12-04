@@ -32,8 +32,13 @@ nur dort wird geändert. Datum und Version stehen an einer Stelle, `store/pages.
   lässt die Bibliothek. Quellen `terms-en.md`, `nutzungsbedingungen-de.md`.
 
 Die Seiten nutzen das Stylesheet, die Schriften und die Symbole des Schirms (`/style.css`),
-mit Kopf, Kopfzeile und Fuss Zeichen für Zeichen wie Asterisms Seiten. Ohne Stylesheet
-bleiben sie lesbar. Ribbands eigenes Aussehen trägt nur die Produktseite.
+mit Kopf, Kopfzeile und Fuss Zeichen für Zeichen wie Asterisms Seiten, ausser den Zeilen des Zeichens im
+Reiter: Entscheid des Inhabers vom 4. Dezember 2026, alle Seiten unter `/ribband/` tragen Ribbands eigenes
+Zeichen (das App-Symbol im Aussehen H, `design/brand/assets/h/store-icon-512.svg`, unverändert) statt
+`/favicon.ico` und `/symbol-*.png` der Website: `bilder/favicon.ico` (16, 32, 48), `favicon.svg`, `icon-32.png`,
+`icon-512.png` und `icon-180.png` (apple-touch-icon, deckend), geschrieben von `python store/tools/bilder.py favicon.ico`;
+die Zeilen stehen in `pages.ZEICHEN_LINKS` und gleich in den von Hand geschriebenen Seiten (Wache `test_seiten.Zeichen`).
+Ohne Stylesheet bleiben sie lesbar. Ribbands eigenes Aussehen trägt nur die Produktseite.
 
 ## Die Produktseite
 
