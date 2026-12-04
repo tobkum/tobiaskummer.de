@@ -94,9 +94,11 @@ a:hover { color: inherit; text-decoration-thickness: 2px; }
 h1, h2, h3, figcaption { font-family: var(--serif); text-wrap: balance; }
 p, li, dd { text-wrap: pretty; }
 /* German may break words, with limits; English is never hyphenated. */
-:lang(de) main p, :lang(de) main li, :lang(de) main dd { hyphens: auto; hyphenate-limit-chars: 12 5 5;
+:lang(de) main p, :lang(de) main li, :lang(de) main dd, :lang(de) main td { hyphens: auto; hyphenate-limit-chars: 12 5 5;
   -webkit-hyphenate-limit-before: 5; -webkit-hyphenate-limit-after: 5; }
 main [lang]:not([lang|="de"]) { hyphens: manual; }
+/* In the comparison table's narrow cells a German word stays whole ("Synchronisierung"); its blocks hyphenate. */
+:lang(de) main .vergleich td { hyphens: manual; }
 b { font-weight: 600; }
 .nb { white-space: nowrap; }
 
@@ -104,7 +106,9 @@ b { font-weight: 600; }
         border: 1px solid var(--ink); text-decoration: none; }
 .skip:focus { top: .5rem; }
 
-.wrap { max-width: calc(78rem + 2 * var(--m)); padding: 0 var(--m); }
+/* The site's base rules these pages stand on, restated so a change to /style.css cannot move them (WEB-H 8, S9). */
+img { max-width: 100%; height: auto; display: block; }
+.wrap { max-width: calc(78rem + 2 * var(--m)); margin: 0 auto; padding: 0 var(--m); }
 section { padding: 0; }
 section + section { border-top: 0; }
 
@@ -112,11 +116,15 @@ section + section { border-top: 0; }
 
 header.site { padding: 0; }
 header.site .wrap { justify-content: flex-end; min-height: 4rem; }
-header.site nav { gap: 0 1.5rem; }
+header.site nav { display: flex; gap: 0 1.5rem; }
 header.site nav a { color: var(--ink2); font-size: 1rem; padding: .75rem 0; min-height: 44px; display: inline-flex; align-items: center; }
 header.site nav a:hover { color: var(--ink); }
 /* On the narrowest phones the three links must clear the ribbon at the left (German: Vergleich, English, Impressum). */
 @media (max-width: 359.98px) { header.site nav { gap: 0 .875rem; } header.site nav a { font-size: .9375rem; } }
+
+/* The footer is the site's frame and keeps its grey; its one link inside a sentence, the name, is underlined, since
+   the site's sheet takes the line from footer links and colour alone would not mark it (WCAG 1.4.1). */
+footer.site .wrap > span:first-child a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .18em; }
 
 /* --- The ribbon: once, from the top edge ------------------------------------------------ */
 
@@ -186,26 +194,39 @@ header.site nav a:hover { color: var(--ink); }
 
 .chapter { padding: 5rem 0; }
 @media (min-width: 900px) { .chapter { padding: 7.5rem 0; } }
+/* The gaps follow weight (WEB-H 8): the first two chapters, both about the everyday, closer (144 px); more air before the
+   Edition (160 px of paper before the navy) and before the Questions (280 px). */
+@media (min-width: 900px) {
+  #keeping, #aufheben { padding-bottom: 4.5rem; }
+  #reading, #lesen { padding-top: 4.5rem; padding-bottom: 10rem; }
+  #questions, #fragen { padding-top: 10rem; }
+}
 .row { row-gap: 2.5rem; }
 .row + .row { margin-top: 4.5rem; }
-/* In one column the numeral stands close above its heading. */
-.row > .rail + .words { margin-top: -1.25rem; }
+/* Where the numeral stands above its heading (below 1360 px), it stands one gap, 12 px, above it in every chapter
+   (WEB-H 8): the row's gap is taken back to 12 px. */
+.row > .rail + * { margin-top: -1.75rem; }
 @media (min-width: 1024px) {
   .row { row-gap: 0; }
   .row + .row { margin-top: 6rem; }
   .row > .rail, .row > .words { grid-column: text; }
-  .row > .rail + .words { margin-top: 0; }
+  .row > .rail + * { margin-top: .75rem; }
+  .row.ledgered h2 { margin-top: .75rem; }
   .row > .plates { grid-column: plate; grid-row: 1 / span 2; }
   /* Screens that are compared stand under their paragraph as one row at the same scale, ending on the plate
      column's right edge. */
-  .row > .plates.pair, .row > .plates.looks { grid-column: text / end; grid-row: auto; margin-top: 3.5rem; }
+  .row > .plates.looks { grid-column: text / end; grid-row: auto; margin-top: 3.5rem; }
 }
 /* The numeral: in the rail from 1360 px, level with the heading; above the heading on the text edge below. */
-.rail { margin: 0 0 1.25rem; font-size: 2.5rem; font-weight: 300; line-height: 1; font-variation-settings: "opsz" 72;
+.rail { margin: 0; font-size: 2.5rem; font-weight: 300; line-height: 1; font-variation-settings: "opsz" 72;
         font-variant-numeric: tabular-nums; color: var(--ink2); }
 @media (min-width: 1360px) {
   .row > .rail { grid-column: rail; grid-row: 1; margin: 0; font-size: 4.5rem; text-align: right; }
   .row > .plates { grid-row: 1; }
+  /* The numeral sits on the heading's first baseline, not on its cap top. */
+  .row > .rail + * { margin-top: 0; }
+  .row.ledgered h2, .row.spread > .rail + .head { margin-top: 0; }
+  .row > .rail, .row > .rail + .words, .row > .rail + .head, .row > .rail + .fits, .row.ledgered h2 { align-self: baseline; }
 }
 .words > :last-child { margin-bottom: 0; }
 .words p { max-width: var(--measure); }
@@ -230,36 +251,52 @@ header.site nav a:hover { color: var(--ink); }
                      align-items: end; }
   .plate figcaption { margin: 0; }
 }
+/* 600 to 899 px (WEB-H 8): the caption under its plate, and the pairs (Shelves and Search, About your data and Import)
+   side by side, so no row stands half empty. */
+@media (min-width: 600px) and (max-width: 899.98px) {
+  .plates > .plate, .opening .plate.first { display: block; width: var(--p); }
+  .plate figcaption { margin-top: .75rem; }
+  .plates.library { grid-template-columns: repeat(2, minmax(0, var(--p))); column-gap: var(--gap); }
+  .plates.library > .plate, .plates.looks > .plate, .row.spread > .pages > .plate { width: auto; }
+}
 @media (min-width: 1024px) {
   .plates > .plate, .opening .plate.first { display: block; width: var(--p); }
   .plate figcaption { margin-top: .75rem; }
-  .plates.pair { grid-template-columns: repeat(2, var(--p)); justify-content: end; column-gap: var(--gap); }
-  .plates.looks { grid-template-columns: repeat(3, var(--p)); justify-content: space-between; column-gap: 0; }
+  .plates.looks { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 1.25rem; }
 }
 
-/* The three looks (WEB-H 5): the same article's first page in Light, Dark and E-ink, picture and first lines included.
-   On a phone Light and Dark stand side by side and E-ink at the same size beside its caption; from 600 px the three
-   stand across at the width they share (the one comparison below the plate scale); from 1024 px at the scale. */
+/* The reading chapter has its own shape (WEB-H 8, the owner's decision of 4 December 2026): the three looks, the same
+   article's first page in Light, Dark and E-ink, stand first under the heading, larger than the plate scale, as one row
+   across the text and plate columns with one right edge; the chapter's words follow at the reading measure. On a phone
+   Light and Dark stand side by side and E-ink under Light, every caption under its plate; from 600 px the three across
+   the column. */
 @media (max-width: 599.98px) {
   .plates.looks { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.75rem 1rem; }
-  .plates.looks > .plate:last-child { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    column-gap: 1rem; align-items: end; }
-  .plates.looks > .plate:last-child figcaption { margin: 0; }
 }
 @media (min-width: 600px) and (max-width: 1023.98px) {
-  .plates.looks { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; max-width: calc(var(--p) + var(--gap) + 15rem); }
+  .plates.looks { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
   .plates.looks > .plate { display: block; }
   .plates.looks figcaption { margin-top: .75rem; }
 }
-
-/* Shelves and Search (WEB-H 5, WEB-H 6), from 1024 px: Shelves in the plate column level with the heading, Search under
-   the paragraph on the text edge, as every plate stands under its text: no strip left of it. Captions take two
-   lines' room. */
+.row.reading > .head h2 { margin-bottom: 0; }
 @media (min-width: 1024px) {
-  .row.shelf > .plates.pair { display: contents; }
-  .row.shelf figcaption { min-height: 2.9em; }
-  .row.shelf > .plates.pair > .plate:first-child { grid-column: plate; grid-row: 1 / span 2; align-self: start; }
-  .row.shelf > .plates.pair > .plate:last-child { grid-column: text; grid-row: 2; justify-self: start; margin-top: 3.5rem; }
+  .row.reading > .head { grid-column: text / plate; }
+  .row.reading > .plates.looks { grid-column: text / end; margin-top: 2.5rem; }
+  .row.reading > .body { grid-column: text; margin-top: 3rem; }
+}
+/* The e-ink Inbox ends at its pager: the tab bar below it is cut, so the plate ends nearer its words. */
+.plate.eink img { aspect-ratio: 540 / 1064; object-fit: cover; object-position: top; }
+
+/* Shelves and Search (WEB-H 8): each text is followed by its plate in the markup, so in one column the first paragraph
+   comes with Shelves and the search paragraph with Search. From 1024 px both plates stand in the plate column on its right
+   edge, Shelves beside the heading and first paragraph, Search beside the second, their tops level. */
+@media (min-width: 1024px) {
+  .row.shelf { grid-template-rows: auto 1fr auto auto; }
+  .row.shelf > .words:first-child { grid-row: 1; }
+  .row.shelf > .words:first-child > :last-child { margin-bottom: 0; }
+  .row.shelf > .plates:nth-child(2) { grid-row: 1 / span 2; }
+  .row.shelf > .words:nth-child(3) { grid-row: 3; margin-top: 2.5rem; }
+  .row.shelf > .plates:nth-child(4) { grid-row: 3 / span 2; margin-top: 2.5rem; }
 }
 
 /* --- The Edition: the one navy passage --------------------------------------------------- */
@@ -277,7 +314,7 @@ header.site nav a:hover { color: var(--ink); }
    the Pro sentence closes the passage across both, and the three pages stand as one row at the plate scale. */
 .row.spread > .head h2 { margin-bottom: 0; }
 .row.spread { row-gap: 0; }
-.row.spread > .rail + .head { margin-top: 0; }
+.row.spread > .rail + .head { margin-top: .75rem; }
 .row.spread > .head { margin-bottom: 2rem; }
 .row.spread > .body, .row.spread > .pages { display: contents; }
 .row.spread > .body > p { margin: 0 0 1rem; }
@@ -290,6 +327,16 @@ header.site nav a:hover { color: var(--ink); }
 .row.spread > .pages > .plate:nth-child(3) { order: 6; }
 .row.spread > .pages > .plate { margin: 1.5rem 0 2.5rem; }
 .row.spread > .pages > .plate:last-child { margin-bottom: 0; }
+/* The three pages keep one shape, whatever the picture: the cover's, a shorter page standing at the top of it. */
+/* (The pictures are light-theme screens on paper; a shorter one continues on paper.) */
+.row.spread > .pages img { aspect-ratio: 540 / 1170; object-fit: contain; object-position: top; background: #f6f3ea; }
+/* From 600 px the three pages stand in one row under the texts, as the three looks do (WEB-H 8). */
+@media (min-width: 600px) and (max-width: 1023.98px) {
+  .row.spread > .body { display: block; }
+  .row.spread > .pages { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; margin-top: 1.5rem; }
+  .row.spread > .pages > .plate { display: block; margin: 0; }
+  .row.spread > .pages figcaption { margin-top: .75rem; }
+}
 @media (min-width: 1024px) {
   .row.spread { grid-template-columns: minmax(0, 1fr); }
   .row.spread > .rail { grid-column: 1; grid-row: 1; }
@@ -318,12 +365,15 @@ header.site nav a:hover { color: var(--ink); }
 .ledger dd { margin: 0; }
 .ledger dd p { margin: 0; }
 .ledger dd p + p { margin-top: .8rem; }
+/* The privacy sentence closes the list at a paragraph's gap (WEB-H 8). */
+.ledger + .quiet { margin-top: 1.75rem; }
 /* Its two plates (WEB-H 6). From 1024 px the words and the list dissolve into the row's grid, one grid row for each
    heading, statement, label and entry, so the plates can stand level with what they show: "About your data" level
    with the chapter's heading, the Import page level with the label "Import", beside Import and Export. A plate taller
    than its rows lengthens the last entry's row, never overlaps what follows. */
 @media (min-width: 1024px) {
-  .row.ledgered { grid-template-rows: repeat(12, auto) 1fr; }
+  .row.ledgered { grid-template-rows: repeat(13, auto) 1fr; }
+  .row.ledgered .quiet { grid-row: 14; align-self: start; }
   .row.ledgered > .words, .row.ledgered .ledger, .row.ledgered > .plates.library { display: contents; }
   .row.ledgered > .words > *, .row.ledgered .ledger > * { grid-column: text; }
   .row.ledgered .statement { margin: 0; }
@@ -336,10 +386,11 @@ header.site nav a:hover { color: var(--ink); }
   .row.ledgered .ledger > :nth-child(9) { grid-row: 12; } .row.ledgered .ledger > :nth-child(10) { grid-row: 13; }
   .row.ledgered .plates.library > .plate { grid-column: plate; align-self: start; }
   .row.ledgered .plates.library > .plate:first-child { grid-row: 1 / span 8; }
-  .row.ledgered .plates.library > .plate.import { grid-row: 10 / span 4; margin-top: 2.25rem; }
+  .row.ledgered .plates.library > .plate.import { grid-row: 10 / -1; margin-top: 2.25rem; }
 }
 @media (min-width: 1360px) {
-  .row.ledgered { grid-template-rows: repeat(11, auto) 1fr; }
+  .row.ledgered { grid-template-rows: repeat(12, auto) 1fr; }
+  .row.ledgered .quiet { grid-row: 13; }
   .row.ledgered h2 { grid-row: 1; } .row.ledgered .statement { grid-row: 2; }
   .row.ledgered .ledger > :nth-child(1) { grid-row: 3; } .row.ledgered .ledger > :nth-child(2) { grid-row: 4; }
   .row.ledgered .ledger > :nth-child(3) { grid-row: 5; } .row.ledgered .ledger > :nth-child(4) { grid-row: 6; }
@@ -347,13 +398,13 @@ header.site nav a:hover { color: var(--ink); }
   .row.ledgered .ledger > :nth-child(7) { grid-row: 9; } .row.ledgered .ledger > :nth-child(8) { grid-row: 10; }
   .row.ledgered .ledger > :nth-child(9) { grid-row: 11; } .row.ledgered .ledger > :nth-child(10) { grid-row: 12; }
   .row.ledgered .plates.library > .plate:first-child { grid-row: 1 / span 7; }
-  .row.ledgered .plates.library > .plate.import { grid-row: 9 / span 4; }
+  .row.ledgered .plates.library > .plate.import { grid-row: 9 / -1; }
 }
 
 /* --- Free and Pro ------------------------------------------------------------------------ */
 
-/* Two lists side by side from 760 px; each column ends on its own ink2 rule, and both rules stand level. */
-.offer { display: grid; gap: 3rem var(--gap); margin-top: 3.5rem; }
+/* Two lists side by side from 760 px; each column ends on its own ink2 rule, under its own last entry (WEB-H 8). */
+.offer { display: grid; gap: 3rem var(--gap); margin-top: 3.5rem; align-items: start; }
 .offer > div { display: flex; flex-direction: column; border-bottom: 1px solid var(--ink2); }
 .offer h3 { padding-bottom: .75rem; border-bottom: 1px solid var(--ink); margin-bottom: 0; }
 .offer ul { list-style: none; margin: 0; padding: 0 0 .25rem; flex: 1; }
@@ -382,17 +433,33 @@ header.site nav a:hover { color: var(--ink); }
 .back .actions { margin-top: 2rem; }
 .colophon { color: var(--ink2); font-style: italic; margin: 1.5rem 0 0; }
 
+/* --- The site's other places (compare.html, de/vergleich.html, press.html; WEB-H 7) ----------
+   The same frame as the product page: the ribbon hangs once above the place's name, the name is set light like
+   "Ribband" but a step smaller (the product page keeps the one loud moment), the headline and the words follow on
+   the text column, chapters carry numerals in the rail, the closing is "Kept for later.". */
+
+.opening.place { --name: clamp(2.75rem, 13vw, 6.5rem); padding-bottom: 4rem; }
+@media (min-width: 1024px) {
+  .opening.place .wrap { grid-template-rows: none; }
+  .opening.place .wrap > * { grid-column: text / plate; }
+  .opening.place .wrap > .name { grid-column: text / end; }
+  .opening.place .wrap > .lead { grid-column: text; }
+}
+.links { display: flex; flex-wrap: wrap; gap: 0 1.5rem; margin: 1.5rem 0 0; }
+.links a { display: inline-flex; align-items: center; min-height: 44px; }
+/* Everything a chapter holds after its numbered head stands on the text edge, also from 1360 px. */
+@media (min-width: 1360px) { .place ~ .chapter .wrap > :not(.row), .place ~ .compared .wrap > :not(table) {
+  margin-left: calc(var(--rail) + var(--gap)); } }
+
 /* --- The extension's badges (written by pages.py): one height, one baseline ---------------- */
 
 .stores { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.25rem; margin-top: 2rem; }
 .store { display: inline-flex; align-items: center; min-height: 44px; line-height: 0; }
-.store picture { display: block; line-height: 0; }
 /* Both are drawn as a box 48 px high, the Play badge's size: Firefox's file is its box; Chrome's files carry their clear space. */
-.store-badge, .store-badge.firefox { width: auto; height: 48px; }
-.store-badge.chrome { height: 48px; }
+.store-badge { width: auto; height: 48px; }
 /* On small windows the row wraps on purpose (WEB-H 6): Google Play alone, the extension's two together under it,
    never one of them alone on a third line. Below 380 px the gaps close a step; below 340 px the two are 42 px
    high (their links stay 44 px targets), so they fit the 276 px column. */
 .opening .stores, .back .stores { flex-wrap: nowrap; }
 @media (max-width: 379.98px) { .opening .actions, .back .actions, .stores { column-gap: .75rem; } }
-@media (max-width: 339.98px) { .store-badge, .store-badge.firefox { height: 42px; } .store-badge.chrome { height: 42px; } }
+@media (max-width: 339.98px) { .store-badge { height: 42px; } }
