@@ -153,9 +153,9 @@ header.site nav a:hover { color: var(--ink); }
 .opening h1 .line { display: block; }
 .opening h1 .line > span { white-space: nowrap; }
 .opening .actions { margin-top: 2rem; }
-/* The three store badges stand in one row under the headline: Google Play first, then the extension's two. */
-.opening .actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.25rem; }
-.opening .stores { margin-top: 0; }
+/* The three store badges stand in one row under the headline and again in the closing: Google Play first, then the extension's two. */
+.opening .actions, .back .actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.25rem; }
+.opening .stores, .back .stores { margin-top: 0; }
 .facts { color: var(--ink2); font-style: italic; margin: .9rem 0 0; }
 .opening .plate.first { margin-top: 2.5rem; }
 .opening .lead { font-size: inherit; color: var(--ink); max-width: var(--measure); margin: 2.5rem 0 0; }
