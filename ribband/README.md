@@ -46,25 +46,26 @@ Beide gemeinsam ändern; die Wache vergleicht ihren Bau Tag für Tag.
 
 - Kopfzeile wie bei BZF-Prüfung und Asterism: der Name der App (verlinkt auf die Seite selbst),
   rechts die andere Sprache und das Impressum; die rechtlichen Seiten behalten Asterisms Rahmen.
-- Aufbau: der Umschlag (Tuch, die gestapelte Marke, „Kept for later.“, das `<h1>`, Google
-  Play, zwei Bildschirme halb auf dem Tuch), dann Aufheben (Teilen-Menü; der Browser am Computer mit der
-  Erweiterung, ihren Badges und dem Bild ihres Fensters; Eingang, Regal, Archiv, Suche), Lesen (beginnt mit den drei Farbschemata nebeneinander, dann der Text; E-Ink),
-  Deine Bibliothek (ein Satz, dann die Tatsachen als Begriffsliste: Werbung, Verbindungen,
-  Synchronisierung, Import, Export), Kostenlos und Pro (zwei Spalten unter Linien wie ein
-  Inhaltsverzeichnis, ohne Preis; daneben ein Satz, was hier kostenlos ist, wofür manche anderen ein Abo
-  verlangen), Fragen (neun kurze Antworten, darunter die nach der Browser-Erweiterung und, POCKET-3, „Was
-  ist, wenn es Ribband nicht mehr gibt?“ mit dem Verweis auf das Exportformat), der hintere Umschlag (Tagline, Google Play, die rechtlichen Seiten).
+- Aufbau (WEB-H 2, Aussehen H; Gestaltung: `docs/release/store/web-h-design.md`, Wortlaut-Entwürfe:
+  `docs/release/store/wording-1.1.md`): die Eröffnung (das goldene Band einmal von der Oberkante, daneben der Name
+  „Ribband“ gross und leicht, „Kept for later.“, das `<h1>`, Google Play, die Badges der Erweiterung; daneben der
+  Eingang mit dem Band der Ausgabe), dann 1 Aufheben (Teilen-Menü; der Browser am Computer mit der Erweiterung, ihren
+  Badges und dem Bild ihres Fensters, das ersetzt wird; Eingang, Regal, Archiv, Suche), 2 Lesen (Text, Suchzeile,
+  Tablets, dann die drei Themen nebeneinander; E-Ink und EPUB), 3 die wöchentliche Ausgabe (das eine navy Kapitel:
+  Titelseite, Band, Inhalt, „That’s the Edition.“), 4 Wo deine Bibliothek liegt (Begriffsliste), 5 Kostenlos und Pro
+  (die fünf Einträge des Pro-Blatts), 6 Fragen (elf), der Schluss (Tagline, Google Play, die rechtlichen Seiten).
 - Jede Tatsache stammt aus `docs/release/store/listing-*.md` (in `claims-check.md` am Code
   belegt), den Entscheidungen in `docs/decisions/REVIEW-3.md` (Gespeicherte Suchen, Regal,
   Leiste Eingang · Regal · Archiv, weisse E-Ink-Leisten, Schriftnamen ohne Version) und dem
   Import im Code (`ForeignImporter.kt`: Titel, Datum, Schlagwörter, Favoriten, gelesen oder
   nicht; Ordner als Regale; aus Omnivore Texte und Markierungen). Ändert sich eines davon,
   ändert sich die Seite mit.
-- `style.css`: Clothbound über dem Schirm. Die Farben sind die Tokens der App
-  (`core/designsystem/…/Tokens.kt`), hell und Ink night über `prefers-color-scheme`.
-- `fonts/`: Literata (OFL, Lizenz daneben) als Latin-Teilmenge in WOFF2, aufrecht 400 bis 600
-  mit optischer Grösse (71 KB) und kursiv 400 (42 KB), aus `design/brand/fonts/` mit fontTools
-  geschnitten. Fehlt die Schrift, steht Georgia an ihrer Stelle, auf Literatas Masse gebracht.
+- `style.css`: das Aussehen H (`design/look-1/round4/SPEC.md`, Farben aus `tokens.json`), hell und dunkel über
+  `prefers-color-scheme`; Navy nur im Kapitel der Ausgabe; kein Schatten, kein Verlauf, nichts bewegt sich.
+- `fonts/`: Literata (OFL, Lizenz daneben) als Latin-Teilmenge in WOFF2, aufrecht 300 bis 600 mit optischer Grösse
+  (91 KB; WEB-H 2 hat 300 dazugenommen, für den leichten grossen Namen) und kursiv 400 (42 KB), aus
+  `design/brand/fonts/` mit fontTools geschnitten. Fehlt die Schrift, steht Georgia an ihrer Stelle, auf Literatas
+  Masse gebracht.
 - `bilder/`: Googles offizielle Badges (`google-play-badge-en.png`, `-de.png`), unverändert
   kopiert von der Website (`/asterism/press/`, `/bzf-pruefung/bilder/`), so gross und mit dem
   Freiraum, wie `/style.css` sie setzt (`.play`, `.badge`); die Bildschirme als WebP (540 px breit) und die Marke als SVG, geschrieben von
@@ -73,9 +74,10 @@ Beide gemeinsam ändern; die Wache vergleicht ihren Bau Tag für Tag.
   aus der Feature-Grafik der Marke ins Mass 1200 x 630 gesetzt. Zusammen unter 1 MB; die
   Wache lässt höchstens 2 MB zu. Werden die Bildschirme der App anders, `bilder.py` neu
   laufen lassen: jede Quelle steht in einer Zeile der Tabelle `BILDER`.
-  Stand der Bildschirme: die Basis von `main` 02aebb0f (20.11.2026), mit den englischen
-  Beispieldaten, der dichteren E-Ink-Zeile (`eink-pages-inbox-1.png`) und der vollen Suche
-  (`library-search-full.png`). Danach die Bildmasse in `index.html`/`de/index.html`
+  Stand der Bildschirme (WEB-H 2, 4.12.2026, Platzhalter bis zum fertigen 1.1-Build): die Basis der Arbeitskopie
+  `edition` (H mit Ausgabe; englisch hell und dunkel, deutsch nur hell, weil `de_dark_100_phone` fehlt) und die
+  Leseseiten aus `device-pass-2/phone/raw/` (C02, ohne Leisten, beiden Sprachen gemeinsam). Die gestapelten
+  Marken `lockup-*.svg` bleiben nur für die Presseseite. Danach die Bildmasse in `index.html`/`de/index.html`
   nachziehen, falls sie sich ändern (die Wache meldet es).
 - Der Unterordner `de/` reist mit: `git subtree split --prefix=store/pages` nimmt den ganzen
   Baum unter dem Präfix mit, und `bauen.py` sucht Seiten mit `rglob("*.html")`, macht aus
