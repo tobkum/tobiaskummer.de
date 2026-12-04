@@ -1,61 +1,76 @@
-/* The press kit (press.html, LAUNCH-1): the product page's look (style.css, loaded before this file) plus the few
-   things only a press kit needs: a shorter cover without screens, the fact sheet, the image grids with their
-   download lines, the brand colours and the open slots the owner fills before publishing. Nothing here is loaded by
-   the product page. */
+/* The press kit (press.html) in look H (WEB-H 7), over the product page's style.css, whose tokens, grid, opening,
+   chapters and closing it uses as they are. Here only what a press kit needs: the extension's line in the opening,
+   the fact sheet as a ruled list, the pictures as plates with a 1 px edge, the icon and the mark on their grounds,
+   and the colours. Nothing here is loaded by the product page.
 
-/* The cover: the product page's cloth, but no screens stand on it, so the cloth runs to its foot. */
-.cover.press { --cut: 0rem; padding-bottom: 4rem; }
-.cover.press .lockup { width: clamp(104px, 12vw, 132px); }
-.cover.press .tagline { margin-bottom: 2rem; }
-/* At least 2.25rem, a step over the section headings' 1.9rem on a phone (WEB-1). */
-.cover.press h1 { font-size: clamp(2.25rem, 4.4vw, 3rem); max-width: 26ch; }
-.nobr { white-space: nowrap; }
-.cover.press .kicker { color: var(--ribbon); }
+   The press screenshots, the icon and the zips are the older look's until presse.py makes them anew from the 1.1
+   build (marked in press.html); the two marks shown are H's. */
 
-/* The fact sheet and the other term lists use the product page's .facts-list; a term list wider than the prose. */
-.press-facts { max-width: 50rem; }
-.press-facts .facts-list ul { margin: .25rem 0 0; padding-left: 1.15rem; }
-.press-facts .facts-list li { margin-bottom: .2rem; }
+/* --- The opening: the three badges in one row as on the product page, the extension's line under them --- */
 
-/* What the owner still writes himself: plainly visible on every rendering, so it cannot be published unnoticed. */
-.offen { display: inline-block; padding: .1rem .5rem; border: 1px dashed var(--accent); border-radius: 4px; color: var(--accent); font-style: italic; }
-p.offen { display: block; padding: .8rem 1rem; }
+@media (min-width: 1024px) { .opening.place .wrap > .actions { margin-top: 2.5rem; } }
 
-/* Images: thumbnails in a grid; each set ends with its download line. */
-.bilder { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5rem clamp(.75rem, 2.5vw, 2rem); margin: 2rem 0 1rem; }
-.bilder.quer { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.bilder .screen { border-radius: 14px; }
-.bilder.quer .screen { border-radius: 10px; }
-.download { margin: .5rem 0 0; }
-.download a { font-weight: 600; }
+/* --- The fact sheet: terms and entries on hairlines, the terms in a column of their own from 760 px ---- */
 
-/* The mark and the icon on their own grounds. */
-.marken { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem clamp(.75rem, 2.5vw, 2rem); margin: 2rem 0 1rem; }
-.marken .grund { display: flex; align-items: center; justify-content: center; aspect-ratio: 1 / 1; border: 1px solid var(--screen-edge); border-radius: 14px; padding: 12%; }
+.sheet { margin: 3rem 0 0; display: grid; grid-template-columns: minmax(0, 1fr); max-width: calc(11rem + var(--gap) + var(--measure)); }
+.sheet dt { font-weight: 600; padding-top: 1rem; border-top: 1px solid var(--hairline); hyphens: manual; }
+.sheet dt:first-child { border-top-color: var(--ink); }
+.sheet dd { margin: .25rem 0 0; padding-bottom: 1rem; }
+/* List entries hang: a wrapped line stands a step in, so each entry's start is plain without a bullet. */
+.sheet ul { list-style: none; margin: 0; padding: 0 0 0 1em; }
+.sheet li { text-indent: -1em; }
+.sheet li + li { margin-top: .5rem; }
+@media (min-width: 760px) {
+  /* No column gap: the gap is the entry's own left padding, so each rule runs unbroken under term and entry. */
+  .sheet { grid-template-columns: 11rem minmax(0, calc(var(--measure) + var(--gap))); }
+  .sheet dd { margin: 0; padding: 1rem 0 1rem var(--gap); border-top: 1px solid var(--hairline); }
+  .sheet dt:first-child + dd { border-top-color: var(--ink); }
+}
+.sheet { border-bottom: 1px solid var(--ink2); }
+@media (prefers-color-scheme: dark) { .sheet { border-bottom-color: var(--hairline); } }
+
+/* --- Story and contact: the sub-heads in the text column ---------------------------------------- */
+
+.chapter .words h3 { margin-top: 3rem; }
+
+/* --- Images: plates with a 1 px edge in the hairline, no rounding; each set ends with its download line --- */
+
+#images .wrap > h3 { margin-top: 4.5rem; margin-bottom: 1.5rem; }
+#images .row + h3 { margin-top: 3.5rem; }
+.bilder { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 1rem; margin: 0; }
+@media (min-width: 600px) { .bilder { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2.5rem var(--gap); } }
+.bilder.quer { grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 600px) { .bilder.quer { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.bilder figure, .marken figure { margin: 0; }
+.bilder .screen { display: block; width: 100%; height: auto; border: 1px solid var(--hairline); }
+.bilder figcaption, .marken figcaption { font-style: italic; font-size: .9375rem; line-height: 1.45; color: var(--ink2);
+                                        margin-top: .75rem; text-wrap: balance; }
+.marken figcaption a { font-style: normal; color: var(--ink); }
+.download { margin: 1.5rem 0 0; max-width: var(--measure); }
+.download + .download { margin-top: .75rem; }
+
+/* The icon and the mark on their own grounds: paper and the night page (navy is the Edition's, not a ground here). */
+.marken { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem var(--gap); max-width: 15rem; }
+@media (min-width: 600px) { .marken { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 48rem; } }
+.marken .grund { display: flex; align-items: center; justify-content: center; aspect-ratio: 1 / 1;
+                 border: 1px solid var(--hairline); padding: 22%; }
 .marken .grund img { display: block; width: 100%; height: auto; }
-.marken .grund.hell { background: #f1ebdf; }
-.marken .grund.dunkel { background: #1f2b47; }
-.marken .grund.symbol { background: transparent; padding: 18%; }
-.marken .grund.symbol img { border-radius: 22%; }
+.marken .grund.hell { background: #f6f3ea; }
+.marken .grund.dunkel { background: #121315; }
+.marken .grund.symbol { padding: 0; border: 0; }
 
-/* Brand colours: a chip and its name and value. The chips carry the colour; the text says it. */
-.farben { list-style: none; padding: 0; margin: 1.5rem 0 1rem; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem 2rem; }
-.farben li { display: flex; align-items: center; gap: .8rem; }
-.farben .chip { flex: none; width: 2.75rem; height: 2.75rem; border-radius: 50%; border: 1px solid var(--screen-edge); }
-.farben code { font-size: .9rem; color: var(--muted); }
-.chip.cloth { background: #1f2b47; }
-.chip.ribbon { background: #e8c76f; }
-.chip.cream { background: #f1e9d6; }
-.chip.paper { background: #f1ebdf; }
-.chip.ink { background: #1d1b17; }
-.chip.blue { background: #2c3f73; }
-
-@media (max-width: 900px) {
-  .bilder { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .farben { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-@media (max-width: 600px) {
-  .bilder.quer, .marken { grid-template-columns: 1fr; }
-  .marken { max-width: 13rem; }
-  .farben { grid-template-columns: 1fr; }
-}
+/* Colours: a square swatch with a 1 px edge, its name and value. */
+.farben { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem var(--gap); }
+@media (min-width: 600px) { .farben { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 48rem; } }
+.farben li { display: flex; align-items: center; gap: 1rem; line-height: 1.35; }
+.farben li > span + span > code { display: block; }
+/* The edge in the secondary ink, so each swatch ends on either ground, also paper on paper and night on night. */
+.farben .chip { flex: none; width: 2.75rem; height: 2.75rem; border: 1px solid var(--ink2); }
+.farben code { font-family: inherit; font-size: .9375rem; color: var(--ink2); font-variant-numeric: tabular-nums; }
+.chip.paper { background: #f6f3ea; }
+.chip.ink { background: #172036; }
+.chip.ink2 { background: #59606e; }
+.chip.gold { background: #a88324; }
+.chip.navy { background: #1c2b4e; }
+.chip.night { background: #121315; }
+#images .wrap > p { max-width: var(--measure); }
