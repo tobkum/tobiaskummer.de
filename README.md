@@ -18,11 +18,14 @@ dem Zweig `pages`, den dort `git subtree split --prefix=store/pages -b pages` er
     git subtree pull --prefix=probe    D:/PyDev/games/probe            pages --squash
     git subtree pull --prefix=asterism D:/PyDev/games/asterism         pages --squash
     git subtree pull --prefix=masinop  D:/PyDev/apps/ph-money-tracker pages --squash
+    git subtree pull --prefix=ribband  D:/PyDev/rl/main               pages --squash
 
 Probe enthält nur die Datenschutzerklärung, englisch (`privacy.html`, die Adresse für Google Play)
 und deutsch (`datenschutz.html`). Asterism dazu seit 04.11.2026 ein Pressekit (`press.html`, englisch,
 immer dunkel, mit eigenem `style.css` und den Bildern in `press/`). Masinop hat nur `privacy.html`
-(englisch mit tagalischer Kurzfassung). Probe ist pausiert (seit 29.09.2026): seine Seiten bleiben
+(englisch mit tagalischer Kurzfassung). Ribband hat die Datenschutzerklärung englisch
+(`privacy.html`, die Adresse für Google Play) und deutsch, Kauf und Erstattung,
+Nutzungsbedingungen, je als Zwillinge. Probe ist pausiert (seit 29.09.2026): seine Seiten bleiben
 online, stehen aber nicht mehr in der App-Liste von `datenschutz.html`. Sobald die Repos einen
 Remote haben, die Quelle hier auf dessen URL umstellen.
 
