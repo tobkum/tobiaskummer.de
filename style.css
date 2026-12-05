@@ -151,7 +151,7 @@ html:has(#look-dark:checked) .plate .night { display: block; }
 /* Phones (WEB-H 16): the three radios in one row, and under them ONE plate at the full width, the chosen look's (the
    system's look while none is chosen). The figures dissolve into the row's grid; each label covers its caption. */
 @supports selector(:has(*)) {
-  @media (max-width: 599.98px) {
+  @media (max-width: 37.49875em) {
     .plates.looks { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem .75rem; }
     .plates.looks > .plate { display: contents; }
     .plates.looks figcaption { grid-row: 1; margin: 0; position: relative; column-gap: .5rem; font-size: .875rem; }
@@ -163,7 +163,7 @@ html:has(#look-dark:checked) .plate .night { display: block; }
     html:has(#look-eink:checked) .plates.looks > .plate:nth-child(3) img { display: block; }
     .looks .plate:has(.look:checked) img, .looks:not(:has(.look:checked)) > .plate img { outline: 0; }
   }
-  @media (max-width: 599.98px) and (prefers-color-scheme: dark) {
+  @media (max-width: 37.49875em) and (prefers-color-scheme: dark) {
     html:not(:has(.look:checked)) .plates.looks > .plate:nth-child(1) img { display: none; }
     html:not(:has(.look:checked)) .plates.looks > .plate:nth-child(2) img { display: block; }
   }
@@ -174,18 +174,18 @@ html:has(#look-dark:checked) .plate .night { display: block; }
   .looks label { cursor: auto; }
   .looks label::after { content: none; }
 }
-@media (min-width: 600px) { :root { --m: 2.5rem; --rw: 34px; --p: 20rem; } }
-@media (min-width: 900px) { :root { --gap: 3rem; } }
-@media (min-width: 1024px) { :root { --p: 18.75rem; } }
-@media (min-width: 1200px) { :root { --m: 4rem; --gap: 3.5rem; --p: 20rem; } }
-@media (min-width: 1360px) { :root { --rail: 10rem; --rw: 56px; } }
+@media (min-width: 37.5em) { :root { --m: 2.5rem; --rw: 34px; --p: 20rem; } }
+@media (min-width: 56.25em) { :root { --gap: 3rem; } }
+@media (min-width: 64em) { :root { --p: 18.75rem; } }
+@media (min-width: 75em) { :root { --m: 4rem; --gap: 3.5rem; --p: 20rem; } }
+@media (min-width: 85em) { :root { --rail: 10rem; --rw: 56px; } }
 
 /* --- Ground and type ------------------------------------------------------------------- */
 
 html { scroll-behavior: auto; }
 body { position: relative; background: var(--paper); color: var(--ink); font: 400 1.125rem/1.6 var(--serif);
        font-optical-sizing: auto; }
-@media (min-width: 900px) { body { font-size: 1.1875rem; } }
+@media (min-width: 56.25em) { body { font-size: 1.1875rem; } }
 *, *::before, *::after { transition: none !important; animation: none !important; }
 a { color: inherit; text-decoration-color: currentColor; text-decoration-thickness: 1px; text-underline-offset: .18em; }
 a:hover { color: inherit; text-decoration-thickness: 2px; }
@@ -231,7 +231,7 @@ header.site nav { display: flex; gap: 0 1.5rem; }
 header.site nav a { color: var(--ink2); font-size: 1rem; padding: .75rem 0; min-height: 44px; display: inline-flex; align-items: center; }
 header.site nav a:hover { color: var(--ink); }
 /* On the narrowest phones the three links must clear the ribbon at the left (German: Vergleich, English, Impressum). */
-@media (max-width: 359.98px) { header.site nav { gap: 0 .875rem; } header.site nav a { font-size: .9375rem; } }
+@media (max-width: 22.49875em) { header.site nav { gap: 0 .875rem; } header.site nav a { font-size: .9375rem; } }
 
 /* The footer is the site's frame and keeps its grey; its one link inside a sentence, the name, is underlined, since
    the site's sheet takes the line from footer links and colour alone would not mark it (WCAG 1.4.1). */
@@ -246,19 +246,19 @@ footer.site .wrap > span:first-child a { text-decoration: underline; text-decora
           height: calc(var(--rw) * 88 / 26); }
 .ribbon::before { content: ""; position: absolute; inset: 0; background: var(--gold);
   clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - var(--rw) * 9 / 26), 0 100%); }
-@media (min-width: 1360px) { .ribbon { left: calc(max(var(--m), (100% - 78rem) / 2) + var(--rail) - var(--rw)); } }
+@media (min-width: 85em) { .ribbon { left: calc(max(var(--m), (100% - 78rem) / 2) + var(--rail) - var(--rw)); } }
 
 /* --- The grid -------------------------------------------------------------------------- */
 
 /* One column below 1024 px; from 1024 the text column and the plate column (with a free track between them that
    takes what is left); from 1360 the rail before them. */
 .row, .opening .wrap { display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; }
-@media (min-width: 1024px) {
+@media (min-width: 64em) {
   .row, .opening .wrap {
     grid-template-columns: [text] minmax(0, var(--measure)) [free] minmax(0, 1fr) [plate] var(--p) [end];
     column-gap: var(--gap); }
 }
-@media (min-width: 1360px) {
+@media (min-width: 85em) {
   .row, .opening .wrap {
     grid-template-columns: [rail] var(--rail) [text] minmax(0, var(--measure)) [free] minmax(0, 1fr) [plate] var(--p) [end]; }
 }
@@ -277,7 +277,7 @@ footer.site .wrap > span:first-child a { text-decoration: underline; text-decora
 .opening h1 .line { display: block; }
 .opening h1 .line > span { white-space: nowrap; }
 /* Below 380 px the headline steps down with the window, so the German "aus jeder App speichern." fits 276 px at 320. */
-@media (max-width: 379.98px) { .opening h1 { font-size: min(1.75rem, 7.6vw); } }
+@media (max-width: 23.74875em) { .opening h1 { font-size: min(1.75rem, 7.6vw); } }
 .opening .actions { margin-top: 2rem; }
 /* The three store badges stand in one row under the headline and again in the closing: Google Play first, then the extension's two. */
 .opening .actions, .back .actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.25rem; }
@@ -294,25 +294,25 @@ footer.site .wrap > span:first-child a { text-decoration: underline; text-decora
 /* Phones (WEB-H 16): name, tagline, headline, the badges and their line, then the plate, whose phone crop (bilder.py,
    TELEFON) is the article's title and then its picture with the caption: what the fold shows first is the title and
    the top of the picture, and the plate ends above the article's drop cap, so the first screen has one, the lead's. */
-@media (max-width: 599.98px) {
+@media (max-width: 37.49875em) {
   .opening .plate.cover { margin-top: 1.75rem; }
 }
-@media (min-width: 600px) and (max-width: 1023.98px) {
+@media (min-width: 37.5em) and (max-width: 63.99875em) {
   .opening .plate.cover { display: grid; grid-template-columns: 26.5rem minmax(0, 15rem); column-gap: var(--gap); align-items: end; }
   .opening .plate.cover figcaption { margin: 0; }
 }
-@media (min-width: 1024px) {
+@media (min-width: 64em) {
   /* Six rows of words and a last one that takes the plate's overhang, so the words keep their own spacing. */
-  .opening .wrap { row-gap: 0; grid-template-rows: repeat(6, auto) 1fr; column-gap: 3rem;
+  .opening .wrap { row-gap: 0; grid-template-rows: repeat(7, auto) 1fr; column-gap: 3rem;
     grid-template-columns: [text] minmax(0, 1fr) [plate] 26.5rem [end]; }
   .opening .name { grid-column: text / end; }
-  .opening .tagline, .opening h1, .opening .actions, .opening .facts, .opening .lead { grid-column: text; }
-  .opening .plate.cover { grid-column: plate; grid-row: 2 / 8; margin-top: 1.4rem; }
+  .opening .tagline, .opening h1, .opening .actions, .opening .facts, .opening .lead, .opening .moving { grid-column: text; }
+  .opening .plate.cover { grid-column: plate; grid-row: 2 / 9; margin-top: 1.4rem; }
 }
-@media (min-width: 1360px) {
+@media (min-width: 85em) {
   .opening .wrap { grid-template-columns: [rail] calc(var(--rail) + var(--gap) - 3rem) [text] minmax(0, 1fr) [plate] 26.5rem [end]; }
 }
-@media (min-width: 1360px) {
+@media (min-width: 85em) {
   /* The name's baseline meets the ribbon's tips: 88/26 of the ribbon below the top edge. */
   .name { margin-top: calc(var(--rw) * 88 / 26 - 4rem - var(--name) * .892); }
 }
@@ -342,10 +342,10 @@ main { hanging-punctuation: first allow-end; }
 /* --- Chapters --------------------------------------------------------------------------- */
 
 .chapter { padding: 5rem 0; }
-@media (min-width: 900px) { .chapter { padding: 7.5rem 0; } }
+@media (min-width: 56.25em) { .chapter { padding: 7.5rem 0; } }
 /* The gaps follow weight (WEB-H 8): the first two chapters, both about the everyday, closer (144 px); more air before the
    Edition (160 px of paper before the navy) and before the Questions (280 px). */
-@media (min-width: 900px) {
+@media (min-width: 56.25em) {
   #keeping, #aufheben { padding-bottom: 4.5rem; }
   #reading, #lesen { padding-top: 4.5rem; padding-bottom: 10rem; }
   #questions, #fragen { padding-top: 10rem; }
@@ -355,7 +355,7 @@ main { hanging-punctuation: first allow-end; }
 /* Where the numeral stands above its heading (below 1360 px), it stands one gap, 12 px, above it in every chapter
    (WEB-H 8): the row's gap is taken back to 12 px. */
 .row > .rail + * { margin-top: -1.75rem; }
-@media (min-width: 1024px) {
+@media (min-width: 64em) {
   .row { row-gap: 0; }
   .row + .row { margin-top: 6rem; }
   .row > .rail, .row > .words { grid-column: text; }
@@ -369,7 +369,7 @@ main { hanging-punctuation: first allow-end; }
 /* The numeral: in the rail from 1360 px, level with the heading; above the heading on the text edge below. */
 .rail { margin: 0; font-size: 2.5rem; font-weight: 300; line-height: 1; font-variation-settings: "opsz" 72;
         font-variant-numeric: tabular-nums; color: var(--ink2); }
-@media (min-width: 1360px) {
+@media (min-width: 85em) {
   .row > .rail { grid-column: rail; grid-row: 1; margin: 0; font-size: 4.5rem; text-align: right; }
   .row > .plates { grid-row: 1; }
   /* The numeral sits on the heading's first baseline, not on its cap top. */
@@ -383,7 +383,7 @@ main { hanging-punctuation: first allow-end; }
               font-variation-settings: "opsz" 72; margin: 0 0 2rem; }
 .chapter h3 { font-size: 1.5rem; font-weight: 500; line-height: 1.2; letter-spacing: -.006em; margin: 0 0 1rem; }
 .quiet { color: var(--ink2); font-size: 1rem; margin: 3rem 0 0; max-width: var(--measure); }
-@media (min-width: 1360px) { .chapter .wrap > .quiet, .chapter .wrap > .offer, .chapter .wrap > .questions,
+@media (min-width: 85em) { .chapter .wrap > .quiet, .chapter .wrap > .offer, .chapter .wrap > .questions,
   .back .wrap > * { margin-left: calc(var(--rail) + var(--gap)); } }
 
 /* --- Plates: screens as flat pictures with a 1 px edge, all at one scale ------------------ */
@@ -395,20 +395,20 @@ main { hanging-punctuation: first allow-end; }
 .plates { display: grid; gap: 2.5rem; }
 /* Phones: every plate at the full text width, its caption under it. */
 /* 600 to 1023 px: every plate at the scale (--p), on the text edge, its caption beside it at its foot. */
-@media (min-width: 600px) {
+@media (min-width: 37.5em) {
   .plates > .plate { display: grid; grid-template-columns: var(--p) minmax(0, 15rem); column-gap: var(--gap);
                      align-items: end; }
   .plate figcaption { margin: 0; }
 }
 /* 600 to 899 px (WEB-H 8): the caption under its plate, and the pairs (Shelves and Search, About your data and Import)
    side by side, so no row stands half empty. */
-@media (min-width: 600px) and (max-width: 899.98px) {
+@media (min-width: 37.5em) and (max-width: 56.24875em) {
   .plates > .plate { display: block; width: var(--p); }
   .plate figcaption { margin-top: .75rem; }
   .plates.library { grid-template-columns: repeat(2, minmax(0, var(--p))); column-gap: var(--gap); }
   .plates.library > .plate, .plates.looks > .plate, .row.spread > .pages > .plate { width: auto; }
 }
-@media (min-width: 1024px) {
+@media (min-width: 64em) {
   .plates > .plate { display: block; width: var(--p); }
   .plate figcaption { margin-top: .75rem; }
   .plates.looks { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 1.25rem; }
@@ -416,21 +416,25 @@ main { hanging-punctuation: first allow-end; }
 
 /* 720 to 1023 px (WEB-H 16): a row with plates sets its words and its plates side by side, the plates in a column of
    about a third (15 to 20rem) on the right edge, their captions under them; no plate stands flush left beside half a
-   page of nothing. Shelves and Search keep their pairing: each plate beside its paragraph. */
-@media (min-width: 720px) and (max-width: 1023.98px) {
-  .row:has(> .plates):not(.reading):not(.spread) { grid-template-columns: minmax(0, 1fr) clamp(15rem, 36%, 20rem);
+   page of nothing. Shelves and Search are a pair under their words (WEB 19b), not beside them. A fold that follows the
+   row's plates stays in the words' column, straight under the words (the plates span every row). */
+@media (min-width: 45em) and (max-width: 63.99875em) {
+  .row:has(> .plates):not(.reading):not(.spread):not(.shelf) { grid-template-columns: minmax(0, 1fr) clamp(15rem, 36%, 20rem);
     column-gap: var(--gap); }
-  .row:has(> .plates):not(.reading):not(.spread) > .rail,
-  .row:has(> .plates):not(.reading):not(.spread) > .words { grid-column: 1; }
-  .row:has(> .plates):not(.reading):not(.spread) > .plates { grid-column: 2; grid-row: 1; }
+  .row:has(> .plates):not(.reading):not(.spread):not(.shelf) > .rail,
+  .row:has(> .plates):not(.reading):not(.spread):not(.shelf) > .words,
+  .row:has(> .plates):not(.reading):not(.spread):not(.shelf) > .fold { grid-column: 1; }
+  .row:has(> .plates):not(.reading):not(.spread):not(.shelf) > .plates { grid-column: 2; grid-row: 1; }
   /* The numeral's row keeps its own height; a plate taller than the words lengthens the last row. */
-  .row:has(> .rail):has(> .plates):not(.reading):not(.spread) { grid-template-rows: auto 1fr; }
-  .row:has(> .rail):has(> .plates):not(.reading):not(.spread) > .plates { grid-row: 1 / span 2; }
-  .row.shelf:has(> .plates):not(.reading):not(.spread) > .words:nth-child(3),
-  .row.shelf:has(> .plates):not(.reading):not(.spread) > .plates:nth-child(4) { grid-row: 2; }
-  .row:has(> .plates):not(.reading):not(.spread) .plates { grid-template-columns: minmax(0, 1fr); }
-  .row:has(> .plates):not(.reading):not(.spread) .plates > .plate { display: block; width: auto; }
-  .row:has(> .plates):not(.reading):not(.spread) .plate figcaption { margin-top: .75rem; }
+  .row:has(> .rail):has(> .plates):not(.reading):not(.spread):not(.shelf) { grid-template-rows: auto 1fr; }
+  .row:has(> .rail):has(> .plates):not(.reading):not(.spread):not(.shelf) > .plates { grid-row: 1 / span 2; }
+  .row:has(> .plates):has(> .fold):not(.reading):not(.spread):not(.shelf) { grid-template-rows: auto 1fr; }
+  .row:has(> .rail):has(> .plates):has(> .fold):not(.reading):not(.spread):not(.shelf) { grid-template-rows: auto auto 1fr; }
+  .row:has(> .rail):has(> .plates):has(> .fold):not(.reading):not(.spread):not(.shelf) > .plates,
+  .row:has(> .plates):has(> .fold):not(.reading):not(.spread):not(.shelf) > .plates { grid-row: 1 / -1; }
+  .row:has(> .plates):not(.reading):not(.spread):not(.shelf) .plates { grid-template-columns: minmax(0, 1fr); }
+  .row:has(> .plates):not(.reading):not(.spread):not(.shelf) .plates > .plate { display: block; width: auto; }
+  .row:has(> .plates):not(.reading):not(.spread):not(.shelf) .plate figcaption { margin-top: .75rem; }
 }
 
 /* The reading chapter has its own shape (WEB-H 8, the owner's decision of 4 December 2026): the three looks, the same
@@ -440,17 +444,17 @@ main { hanging-punctuation: first allow-end; }
    the column. */
 /* Without :has() (no control) a phone keeps the three pictures, two and one. */
 @supports not selector(:has(*)) {
-  @media (max-width: 599.98px) {
+  @media (max-width: 37.49875em) {
     .plates.looks { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.75rem 1rem; }
   }
 }
-@media (min-width: 600px) and (max-width: 1023.98px) {
+@media (min-width: 37.5em) and (max-width: 63.99875em) {
   .plates.looks { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
   .plates.looks > .plate { display: block; }
   .plates.looks figcaption { margin-top: .75rem; }
 }
 .row.reading > .head h2 { margin-bottom: 0; }
-@media (min-width: 1024px) {
+@media (min-width: 64em) {
   .row.reading > .head { grid-column: text / plate; }
   .row.reading > .plates.looks { grid-column: text / end; margin-top: 2.5rem; }
   .row.reading > .body { grid-column: text; margin-top: 3rem; }
@@ -461,24 +465,44 @@ main { hanging-punctuation: first allow-end; }
 /* Saving (WEB-H 15): the Inbox came down from the opening into the chapter about saving. From 1024 px the note after a
    save stands under the paragraph, on the text edge at the plate scale with its caption beside its foot, and the
    Inbox stands in the plate column beside the heading, the paragraph and the note: where a save goes, beside how. */
-@media (min-width: 1024px) {
+@media (min-width: 64em) {
   .row.saving > .plates { display: contents; }
   .row.saving .plate.slip { grid-column: text; grid-row: 2; width: auto; margin-top: 3rem; display: grid;
     grid-template-columns: var(--p) minmax(0, 1fr); column-gap: var(--gap); align-items: end; }
   .row.saving .plate.slip figcaption { margin: 0; }
-  .row.saving .plate.inbox { grid-column: plate; grid-row: 1 / span 2; }
+  .row.saving .plate.inbox { grid-column: plate; grid-row: 1 / -1; }
+  /* WEB 19b: every part in its own row, the fold after the slip (the pictures of a passage before its fold). Below
+     1360 the numeral takes the first row; before, the slip was placed above the words there. */
+  .row.saving { grid-template-rows: auto auto 1fr; }
+  .row.saving > .words { grid-row: 1; }
+  .row.saving > .fold { grid-column: text; grid-row: 3; margin-top: 2.5rem; }
+}
+@media (min-width: 64em) and (max-width: 84.99875em) {
+  .row.saving { grid-template-rows: auto auto auto 1fr; }
+  .row.saving > .rail { grid-row: 1; }
+  .row.saving > .words { grid-row: 2; }
+  .row.saving .plate.slip { grid-row: 3; }
+  .row.saving > .fold { grid-row: 4; }
+}
+/* The browser row (WEB 19b): the extension's badges follow its words, its window stands beside them, and the fold
+   comes after both. */
+@media (min-width: 64em) {
+  #browser { grid-template-rows: auto 1fr; }
+  #browser > .plates { grid-row: 1 / -1; }
+  #browser > .fold { grid-column: text; grid-row: 2; margin-top: 2.5rem; }
 }
 
-/* Shelves and Search (WEB-H 8): each text is followed by its plate in the markup, so in one column the first paragraph
-   comes with Shelves and the search paragraph with Search. From 1024 px both plates stand in the plate column on its right
-   edge, Shelves beside the heading and first paragraph, Search beside the second, their tops level. */
-@media (min-width: 1024px) {
-  .row.shelf { grid-template-rows: auto 1fr auto auto; }
-  .row.shelf > .words:first-child { grid-row: 1; }
-  .row.shelf > .words:first-child > :last-child { margin-bottom: 0; }
-  .row.shelf > .plates:nth-child(2) { grid-row: 1 / span 2; }
-  .row.shelf > .words:nth-child(3) { grid-row: 3; margin-top: 2.5rem; }
-  .row.shelf > .plates:nth-child(4) { grid-row: 3 / span 2; margin-top: 2.5rem; }
+/* Shelves and Search (WEB 19b, the design review's finding 2): one text, then the two screens as a pair at the plate
+   scale, then the fold. From 600 px the pair stands side by side; from 1024 px it ends on the plate column's right
+   edge, under the words (at 1440: 648 to 1344), as the design note had it. */
+@media (min-width: 37.5em) {
+  .plates.pair { grid-template-columns: repeat(2, minmax(0, var(--p))); column-gap: var(--gap); }
+  .plates.pair > .plate { display: block; width: auto; }
+  .plates.pair figcaption { margin-top: .75rem; }
+}
+@media (min-width: 64em) {
+  .row.shelf > .plates.pair { grid-column: text / end; grid-row: 2; justify-self: end; margin-top: 3rem; }
+  .row.shelf > .fold { grid-column: text; grid-row: 3; margin-top: 2.5rem; }
 }
 
 /* --- The Edition: the one navy passage --------------------------------------------------- */
@@ -523,7 +547,7 @@ main { hanging-punctuation: first allow-end; }
    site captures are all 540 x 1200, and the shape follows them (at 1170 the cover stood in two bands of paper). */
 .row.spread > .pages img { aspect-ratio: 540 / 1200; object-fit: contain; object-position: top; background: #f6f3ea; }
 /* Phones: the cover, edge to edge, its caption back on the text edge. */
-@media (max-width: 599.98px) {
+@media (max-width: 37.49875em) {
   .row.spread > .pages > .plate:nth-child(1) { margin: 0 calc(-1 * var(--m)) 2.5rem; }
   .row.spread > .pages > .plate:nth-child(1) img { border-width: 1px 0; }
   .row.spread > .pages > .plate:nth-child(1) figcaption { padding: 0 var(--m); }
@@ -531,7 +555,7 @@ main { hanging-punctuation: first allow-end; }
 /* 600 to 1023 px (WEB-H 16): the texts, then the cover alone and large with its caption beside its foot, then the
    contents and the end page side by side under it (from 768 px, where each is 330 px wide or more and no text on them
    is under 10 px; below 768 one under the other at the plate scale, captions beside), then the Pro sentence. */
-@media (min-width: 600px) and (max-width: 1023.98px) {
+@media (min-width: 37.5em) and (max-width: 63.99875em) {
   .row.spread > .body, .row.spread .cols { display: block; }
   .row.spread > .pages { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2.5rem 1.25rem;
     align-items: start; margin-top: 2.5rem; }
@@ -542,7 +566,7 @@ main { hanging-punctuation: first allow-end; }
   .row.spread > .pages > .plate:nth-child(1) figcaption { margin: 0; }
   .row.spread > .pages > .rule { grid-column: 1 / -1; order: 1; margin-top: 0; }
 }
-@media (min-width: 600px) and (max-width: 767.98px) {
+@media (min-width: 37.5em) and (max-width: 47.99875em) {
   .row.spread > .pages { grid-template-columns: minmax(0, 1fr); }
   .row.spread > .pages > .plate:nth-child(n) { display: grid; grid-template-columns: var(--p) minmax(0, 15rem); column-gap: var(--gap); align-items: end; }
   .row.spread > .pages > .plate:nth-child(1) { grid-template-columns: 26.5rem minmax(0, 15rem); }
@@ -551,7 +575,7 @@ main { hanging-punctuation: first allow-end; }
 /* 1024 to 1359 px (WEB-H 15): numeral, heading, the standfirst and the texts in two balanced columns across the
    width (a paragraph may run on into the next column, so the two end on one line), then the three pages as one row,
    cover 10, contents 7, end 7, their feet level, and the Pro sentence under them across the width. */
-@media (min-width: 1024px) {
+@media (min-width: 64em) {
   .row.spread { grid-template-columns: minmax(0, 10fr) minmax(0, 7fr) minmax(0, 7fr); column-gap: var(--gap); row-gap: 0; }
   /* --rule-em: the closing sentence's width in em at weight 300, opsz 72 (measured in Chrome: EN 32.63, DE 38.72). */
   .row.spread { container-type: inline-size; --rule-w: 100cqi; --rule-em: 32.8; }
@@ -560,21 +584,21 @@ main { hanging-punctuation: first allow-end; }
   .row.spread > .head { grid-column: 1 / -1; grid-row: 2; margin: .75rem 0 0; }
   .row.spread > .body { display: contents; }
   .row.spread > .body > p:first-child { grid-column: 1 / -1; grid-row: 3; max-width: 40rem; margin: 2.5rem 0 0; }
-  .row.spread .cols { display: block; grid-column: 1 / -1; grid-row: 4; margin-top: 2rem;
-    columns: 2; column-gap: var(--gap); orphans: 2; widows: 2; }
+  .row.spread .cols { display: block; grid-column: 1 / -1; grid-row: 4; margin-top: 2rem; max-width: var(--measure); }
   /* No column break inside a paragraph (WEB-H 16: a break had left a sentence's last two words alone at the top). */
   .row.spread .cols > p { max-width: none; break-inside: avoid; }
   .row.spread .cols > p:last-child { margin-bottom: 0; }
   .row.spread > .pages { display: contents; }
+  .row.spread > .body > .fold { grid-column: 1 / -1; grid-row: 5; margin-top: 2.5rem; }
   .row.spread > .pages > .plate, .row.spread > .pages > .plate:nth-child(n) { margin: 4rem 0 0; width: auto; order: 0;
-    grid-row: 5; align-self: end; }
+    grid-row: 6; align-self: end; }
   .row.spread > .pages > .plate:nth-child(1) { grid-column: 1; }
   .row.spread > .pages > .plate:nth-child(2) { grid-column: 2; }
   .row.spread > .pages > .plate:nth-child(3) { grid-column: 3; }
   .row.spread > .pages figcaption { min-height: 2.9em; }
   /* The closing line runs across the full measure (WEB-H 16): one line, its size taken from the width it spans
      (--rule-em: the sentence's length in em, measured per language). */
-  .row.spread > .pages > .rule { grid-column: 1 / -1; grid-row: 6; order: 0; margin: 4.5rem 0 0;
+  .row.spread > .pages > .rule { grid-column: 1 / -1; grid-row: 7; order: 0; margin: 4.5rem 0 0;
     font-size: calc(var(--rule-w) / var(--rule-em)); font-weight: 300; line-height: 1.25; font-variation-settings: "opsz" 72;
     letter-spacing: -.01em; max-width: none; white-space: nowrap; text-wrap: nowrap; }
 }
@@ -583,20 +607,21 @@ main { hanging-punctuation: first allow-end; }
    body size), and under them the three pages in ONE row across the full width, cover, contents, end, the same size:
    their tops, their feet and their captions' first lines level, whatever the length of the texts in either language.
    The Pro sentence closes the passage across the full width. */
-@media (min-width: 1360px) {
+@media (min-width: 85em) {
   .row.spread { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto; }
   .row.spread > .rail { grid-column: 1; grid-row: 1; width: var(--rail); justify-self: start; font-size: 4.5rem;
     align-self: baseline; text-align: right; }
   .row.spread > .rail + .head, .row.spread > .head { grid-column: 1 / -1; grid-row: 1; align-self: baseline;
     margin: 0 0 0 calc(var(--rail) + var(--gap)); }
   .row.spread > .body > p:first-child { grid-column: 1 / -1; grid-row: 2; max-width: 40rem; margin-left: calc(var(--rail) + var(--gap)); }
-  .row.spread .cols { grid-column: 1 / -1; grid-row: 3; margin: 2.5rem 0 0 calc(var(--rail) + var(--gap)); columns: 3; }
-  .row.spread > .pages > .plate:nth-child(n) { grid-row: 4; align-self: start; margin-top: 4.5rem; }
+  .row.spread .cols { grid-column: 1 / -1; grid-row: 3; margin: 2.5rem 0 0 calc(var(--rail) + var(--gap)); }
+  .row.spread > .body > .fold { grid-row: 4; margin-left: calc(var(--rail) + var(--gap)); }
+  .row.spread > .pages > .plate:nth-child(n) { grid-row: 5; align-self: start; margin-top: 4.5rem; }
   .row.spread > .pages > .plate:nth-child(1) { grid-column: 1; }
   .row.spread > .pages > .plate:nth-child(2) { grid-column: 2; }
   .row.spread > .pages > .plate:nth-child(3) { grid-column: 3; }
   .row.spread > .pages figcaption { min-height: 0; }
-  .row.spread > .pages > .rule { grid-column: 1 / -1; grid-row: 5; }
+  .row.spread > .pages > .rule { grid-column: 1 / -1; grid-row: 6; }
 }
 
 /* --- Where your library lives: its list in the text column -------------------------------- */
@@ -618,9 +643,10 @@ main { hanging-punctuation: first allow-end; }
    heading, statement, label and entry, so the plates can stand level with what they show: "About your data" level
    with the chapter's heading, the Import page level with the label "Import", beside Import and Export. A plate taller
    than its rows lengthens the last entry's row, never overlaps what follows. */
-@media (min-width: 1024px) {
-  .row.ledgered { grid-template-rows: repeat(13, auto) 1fr; }
-  .row.ledgered .quiet { grid-row: 14; align-self: start; }
+@media (min-width: 64em) {
+  .row.ledgered { grid-template-rows: repeat(14, auto) 1fr; }
+  .row.ledgered .folds { grid-row: 14; }
+  .row.ledgered .quiet { grid-row: 15; align-self: start; }
   .row.ledgered > .words, .row.ledgered .ledger, .row.ledgered > .plates.library { display: contents; }
   .row.ledgered > .words > *, .row.ledgered .ledger > * { grid-column: text; }
   .row.ledgered .statement { margin: 0; }
@@ -635,9 +661,10 @@ main { hanging-punctuation: first allow-end; }
   .row.ledgered .plates.library > .plate:first-child { grid-row: 1 / span 8; }
   .row.ledgered .plates.library > .plate.import { grid-row: 10 / -1; margin-top: 2.25rem; }
 }
-@media (min-width: 1360px) {
-  .row.ledgered { grid-template-rows: repeat(12, auto) 1fr; }
-  .row.ledgered .quiet { grid-row: 13; }
+@media (min-width: 85em) {
+  .row.ledgered { grid-template-rows: repeat(13, auto) 1fr; }
+  .row.ledgered .folds { grid-row: 13; }
+  .row.ledgered .quiet { grid-row: 14; }
   .row.ledgered h2 { grid-row: 1; } .row.ledgered .statement { grid-row: 2; }
   .row.ledgered .ledger > :nth-child(1) { grid-row: 3; } .row.ledgered .ledger > :nth-child(2) { grid-row: 4; }
   .row.ledgered .ledger > :nth-child(3) { grid-row: 5; } .row.ledgered .ledger > :nth-child(4) { grid-row: 6; }
@@ -661,7 +688,7 @@ main { hanging-punctuation: first allow-end; }
 .offer li { padding: .8rem 0 .85rem; line-height: 1.5; }
 .offer li + li { border-top: 1px solid var(--hairline); }
 .offer .pro b { font-weight: 600; margin-right: .3em; }
-@media (min-width: 760px) { .offer { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+@media (min-width: 47.5em) { .offer { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
 #pro .wrap > .quiet { max-width: none; }
 
 /* --- Questions: a grid that runs row by row ------------------------------------------------ */
@@ -689,7 +716,7 @@ main { hanging-punctuation: first allow-end; }
    the text column, chapters carry numerals in the rail, the closing is "Kept for later.". */
 
 .opening.place { --name: clamp(2.75rem, 13vw, 6.5rem); padding-bottom: 4rem; }
-@media (min-width: 1024px) {
+@media (min-width: 64em) {
   .opening.place .wrap { grid-template-rows: none; }
   .opening.place .wrap > * { grid-column: text / plate; }
   .opening.place .wrap > .name { grid-column: text / end; }
@@ -698,7 +725,7 @@ main { hanging-punctuation: first allow-end; }
 .links { display: flex; flex-wrap: wrap; gap: 0 1.5rem; margin: 1.5rem 0 0; }
 .links a { display: inline-flex; align-items: center; min-height: 44px; }
 /* Everything a chapter holds after its numbered head stands on the text edge, also from 1360 px. */
-@media (min-width: 1360px) { .place ~ .chapter .wrap > :not(.row), .place ~ .compared .wrap > :not(table) {
+@media (min-width: 85em) { .place ~ .chapter .wrap > :not(.row), .place ~ .compared .wrap > :not(table) {
   margin-left: calc(var(--rail) + var(--gap)); } }
 
 /* --- The extension's badges (written by pages.py): one height, one baseline ---------------- */
@@ -711,5 +738,78 @@ main { hanging-punctuation: first allow-end; }
    never one of them alone on a third line. Below 380 px the gaps close a step; below 340 px the two are 42 px
    high (their links stay 44 px targets), so they fit the 276 px column. */
 .opening .stores, .back .stores { flex-wrap: nowrap; }
-@media (max-width: 379.98px) { .opening .actions, .back .actions, .stores { column-gap: .75rem; } }
-@media (max-width: 339.98px) { .store-badge { height: 42px; } }
+@media (max-width: 23.74875em) { .opening .actions, .back .actions, .stores { column-gap: .75rem; } }
+@media (max-width: 21.24875em) { .store-badge { height: 42px; } }
+
+/* --- Folds (WEB 19) -------------------------------------------------------------------------
+   A chapter says in view what the reader gets; its caveats and mechanics stand in folds at the end of its words: a
+   <details> whose label is a plain phrase. Set like the page's other typeset parts, not as the browser's widget: a
+   hairline above and below (as the Free and Pro rows), the label in roman 600 (as the run-ins), and at the right edge
+   a plus that becomes a minus. Open, the text follows at 1rem in ink. No JavaScript: the label is the one focus stop
+   (Tab, then Enter or Space), with the page's focus ring; the whole label row is the target, 44 px high. Printed, every
+   fold is open. On navy the hairlines are the plates' edge. */
+.fold { max-width: var(--measure); margin: 1.75rem 0 0; border-block: 1px solid var(--hairline); }
+.fold + .fold { margin-top: 0; border-top: 0; }
+.fold > summary { display: flex; align-items: baseline; gap: 1rem; min-height: 2.75rem; box-sizing: border-box;
+  padding: .7rem .5rem; margin-inline: -.5rem; cursor: pointer; list-style: none; font-size: 1rem; font-weight: 600; line-height: 1.45; }
+.fold > summary::-webkit-details-marker { display: none; }
+.fold > summary::after { content: "+"; margin-left: auto; font-weight: 400; font-size: 1.375rem; line-height: 1;
+  color: var(--ink); width: 1em; text-align: center; flex: none; }
+/* WEB 19b: the ring stands clear of the label's first letter, as the page's other rings (3 px from what they mark). */
+.fold > summary:focus-visible { outline-offset: -1px; }
+.fold[open] > summary::after { content: "\2212"; }
+.fold > summary:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .18em; }
+.fold > p { font-size: 1rem; line-height: 1.55; margin: 0 0 1rem; max-width: none; }
+.fold > p:nth-child(2) { margin-top: .25rem; }
+.fold > p:last-child { margin-bottom: 1.25rem; }
+.folds { margin-top: 2.25rem; max-width: var(--measure); }
+.row > .fold { margin-top: 0; }
+.folds > .fold:first-child { margin-top: 0; }
+.edition .fold { border-color: var(--navy-edge); }
+.edition .fold > summary::after { color: var(--on-navy); }
+/* Phones: the Edition's texts dissolve into the passage (display: contents); the fold follows them, before the pages. */
+.row.spread > .body > .fold { order: 3; }
+@media (max-width: 37.49875em) { .row.spread > .body > .fold { margin: .5rem 0 2.5rem; } }
+@media (min-width: 37.5em) and (max-width: 63.99875em) { .row.spread > .body > .fold { margin: 1.5rem 0 0; } }
+@media print {
+  .fold::details-content { content-visibility: visible; }
+  .fold > summary::after { content: none; }
+}
+
+/* The way on from a chapter to a page of its own (the Kindle page): a link on its own line, a 44 px target. */
+.onward { margin: .25rem 0 0; }
+.onward a, .moving .to a { display: inline-flex; align-items: center; min-height: 44px; }
+
+/* --- Moving from Pocket, Instapaper or Omnivore (WEB 19) --------------------------------------
+   Directly after the opening's paragraph, for people who bring a list: a quiet note at the reading measure, its head a
+   kicker line (as the ledger's labels), its text a step smaller than the page's. Not a banner: no fill, no colour.
+   WEB 19b (the design review's finding 4): set like the page's other typeset parts, a head rule in ink above and a
+   hairline below (as the Free and Pro rows), its text on the lead's left edge; the earlier hairline box (1.2 : 1 on
+   paper) nearly vanished by day and looked like a second picture frame beside the cover. */
+.moving { max-width: var(--measure); margin: 2.5rem 0 0; padding: 1rem 0 .5rem; border-block: 1px solid var(--hairline);
+  border-top-color: var(--head-rule); }
+.moving h2 { font-size: .8125rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; line-height: 1.4;
+  margin: 0 0 .75rem; hyphens: manual; }
+.moving p { font-size: 1rem; line-height: 1.55; margin: 0 0 .6rem; }
+.moving .to { margin: .4rem 0 0; }
+/* WEB 19b: on a phone the note keeps its head, its first paragraph and the way on in view; what the import carries over
+   stands in a fold (the note had grown to half a phone screen and more). From 600 px, where the browser can open a
+   fold by its style (::details-content), the two paragraphs stand open and the label is not shown; elsewhere the fold
+   stays a fold. */
+.moving .fold { margin: .25rem 0 .35rem; }
+.moving .fold > p { margin: 0 0 .6rem; }
+.moving .fold > p:nth-child(2) { margin-top: .25rem; }
+@supports selector(::details-content) {
+  @media (min-width: 37.5em) {
+    .moving .fold { border: 0; margin: 0; }
+    .moving .fold > summary { display: none; }
+    .moving .fold::details-content { content-visibility: visible; }
+    .moving .fold > p:nth-child(2) { margin-top: 0; }
+  }
+}
+
+/* The Kindle page (WEB 19): a sub-head inside a chapter's words stands a paragraph's gap and more under the text before it.
+   WEB 19b: its three chapters are short, so they stand closer than the product page's (80 and 120 px there). */
+.howto .chapter { padding: 3.5rem 0; }
+@media (min-width: 56.25em) { .howto .chapter { padding: 4.5rem 0; } }
+.chapter .words > p + h3 { margin-top: 2.5rem; }

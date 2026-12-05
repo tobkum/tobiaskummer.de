@@ -9,7 +9,7 @@
 <link rel="icon" type="image/png" sizes="512x512" href="/ribband/bilder/icon-512.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/ribband/bilder/icon-180.png">
 <title>Ribband: read-later app for Android, offline, no account</title>
-<meta name="description" content="Save articles and links from any app. Articles are kept as clean text to read offline. No account, no ads. For Android and e-readers.">
+<meta name="description" content="Save links from any app and read the articles offline. Free, without ads. Imports Pocket, Instapaper and Omnivore exports. For Android and e-readers.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://tobiaskummer.de/ribband/">
 <link rel="alternate" hreflang="en" href="https://tobiaskummer.de/ribband/">
@@ -120,7 +120,7 @@
           "name": "Can Ribband replace Pocket?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "For keeping and reading your list, yes. You save from the share menu on your phone or with the browser extension on a computer, read articles offline as clean text, keep any other link as a card, and keep order with tags, Favourites, the Archive and full-text search; with Pro, Listen reads articles aloud. Your Pocket export file can be imported. What Ribband does not have is a web version or recommended stories. The app runs on Android only and without an account; a second Android device keeps up through Google Drive."
+            "text": "For keeping and reading your list, yes. You save from the share menu on your phone or with the browser extension on a computer, read articles offline as clean text, keep any other link as a card, and keep things in order with tags, Favourites, the Archive and full-text search; with Pro, Listen reads articles aloud. Your Pocket export file can be imported. What Ribband does not have is a web version or recommended stories. The app runs on Android only and without an account; a second Android device keeps up through Google Drive."
           }
         },
         {
@@ -144,7 +144,7 @@
           "name": "Can I bring my list from Pocket, Instapaper or Omnivore?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Ribband imports the links from their export files, with titles, dates and tags, read and unread kept apart, and favourites where the file marks them. Your Pocket highlights come too; from Omnivore also the article texts and highlights. Your browser’s bookmark file can also be imported."
+            "text": "Ribband imports the links from their export files, with titles, dates and tags, read and unread kept apart, and favourites where the file marks them. Instapaper exports your list as a CSV file from its website, in Settings. Your Pocket highlights come too; from Omnivore also the article texts and highlights. Your browser’s bookmark file can also be imported. Browser folders can become shelves."
           }
         },
         {
@@ -152,7 +152,7 @@
           "name": "Does it work on an e-ink reader?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Ribband runs on Android e-readers. The e-ink mode is black on white with no animation, shows long text in pages, and lets the page keys and volume keys turn them. Pro and sync need Google Play, which many e-readers do not have."
+            "text": "Ribband runs on Android e-readers. The e-ink mode is black on white with no animation, shows long text in pages, and lets the page keys and volume keys turn them. Pro and sync need Google Play, which many e-readers do not have. To read on a Kindle, send an article as EPUB."
           }
         },
         {
@@ -184,7 +184,7 @@
           "name": "What if Ribband stops?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Your library is on your device and, with sync, in Google Drive, not on a server of mine. Export everything writes one file with every link in your Inbox and Archive as a web page and as a Markdown file, which open in any browser or text editor, and a README that says what is where. The format of that file is documented in full."
+            "text": "Your library is on your device and, with sync, in Google Drive, not on a server of mine. Export everything writes one file with every link in your Inbox and Archive as a web page and as a Markdown file, which open in any browser or text editor, and a README that says what is where. The file also holds your tags, shelves and reading positions. The format of that file is documented in full."
           }
         }
       ]
@@ -227,6 +227,16 @@
         <figcaption>A saved article, opened in the reader.</figcaption>
       </figure>
       <p class="lead">Ribband is a read‑later app for Android. Share a link from any app and it is in your Inbox. An article is kept as text with its pictures, to read offline. Other links, such as videos, are kept as cards. Ribband needs no account. Sync is optional and uses your own Google account.</p>
+      <aside class="moving" aria-labelledby="moving">
+        <h2 id="moving">Moving from Pocket, Instapaper or Omnivore</h2>
+        <p>Ribband imports the export files of Pocket, Instapaper and Omnivore. Pocket and Omnivore have shut down, and their files can no longer be downloaded. A file you saved before can still be imported.</p>
+        <details class="fold">
+          <summary>What is carried over</summary>
+          <p>Links keep their titles, dates and tags. Unread links go to the Inbox, read ones to the Archive.</p>
+          <p>Pocket highlights come along, and from Omnivore the article texts and highlights. Pocket and Instapaper files hold links, not texts, so each text is fetched again from today’s web.</p>
+        </details>
+        <p class="to"><a href="#import-faq">More on import</a></p>
+      </aside>
     </div>
   </section>
 
@@ -236,7 +246,7 @@
         <p class="rail" aria-hidden="true">1</p>
         <div class="words">
           <h2>Share a link, and it is kept</h2>
-          <p>In any app, open the share menu and choose “Keep in Ribband”. The link is saved at once, also without a connection; the text is fetched when you are online again. A link that is not an article, such as a video, a post or a shop page, is kept as a card with its title, description and picture; the card opens the page when you are online, and keeps what the page showed even if the page goes away. If the text of a page cannot be kept, Ribband shows you the original page instead.</p>
+          <p>In any app, open the share menu and choose “Keep in Ribband”. <span>The link is saved at once, even without a connection. The text is fetched when you are online again. Links that are not articles, such as videos, are kept as cards with their title and picture.</span></p>
         </div>
         <div class="plates">
           <figure class="plate slip">
@@ -250,12 +260,17 @@
             <figcaption>The Inbox, with the article you are reading at its top.</figcaption>
           </figure>
         </div>
+        <details class="fold">
+          <summary>More about saving</summary>
+          <p>A card opens its page when you are online. It keeps what the page showed even if the page goes away.</p>
+          <p>If the text of a page cannot be kept, Ribband shows you the original page instead.</p>
+        </details>
       </div>
       <div class="row" id="browser">
         <div class="words">
           <h3>From the browser on your computer</h3>
-          <p>On a computer, Ribband’s browser extension saves the page you are reading with one click. It sends the page as your browser has loaded it, so an article you can read because you are signed in to the site arrives whole. The page goes into Ribband’s hidden folder in your <span class="nb">Google Drive</span>, and your phone takes it from there at its next sync and saves it as it would a shared link, with the tags and the shelf you chose as you saved it.</p>
-          <p>The extension is free and needs sync to be on in Ribband on your phone. It reads the open tab when you click its button. It sends nothing to me. There is one for Chrome, Edge, Brave, Opera and Vivaldi, and one for Firefox.</p>
+          <p>On a computer, Ribband’s browser extension saves the page you are reading with one click. <span>The page reaches your phone through your <span class="nb">Google Drive</span>, so sync has to be on in Ribband.</span></p>
+          <p><span>The extension is free. There is one for Chrome, Edge, Brave, Opera and Vivaldi, and one for Firefox.</span> It reads the open tab when you click its button. It sends nothing to me.</p>
           <!-- erweiterung kapitel: geschrieben von store/tools/pages.py aus store/pages.json -->
           <div class="stores">
             <a class="store" href="https://chromewebstore.google.com/detail/eplppabnilephpadfkliilejkngfnljc"><img class="store-badge chrome" src="/ribband/bilder/chrome-web-store-badge.png" width="496" height="150" alt="Available in the Chrome Web Store" loading="lazy"></a>
@@ -269,29 +284,33 @@
             <figcaption>The extension’s window after a save.</figcaption>
           </figure>
         </div>
+        <details class="fold">
+          <summary>What the extension sends</summary>
+          <p><span>The extension sends the page as your browser has loaded it, so the text of an article you can read because you are signed in to the site arrives whole.</span> <span>Your phone saves the page at its next sync, with the tags and the shelf you chose.</span></p>
+        </details>
       </div>
       <div class="row shelf">
         <div class="words">
           <h3>Inbox, Shelves, Archive</h3>
           <p>New saves land in the Inbox, and what you have finished goes to the Archive. A shelf holds articles in an order you choose, for a trip, for example. Tags work across all lists and shelves.</p>
+          <p>Search covers the full text of every saved article.</p>
         </div>
-        <div class="plates">
+        <div class="plates pair">
           <figure class="plate">
             <img class="day" src="/ribband/bilder/shelves.webp" width="540" height="1170" alt="The Shelves tab: Favourites first, then shelves named Recipes, Garden through the year, For Jonas and Film photography, each with its count and the first titles on it." loading="lazy">
             <img class="night" src="/ribband/bilder/shelves-dark.webp" width="540" height="1170" alt="The Shelves tab: Favourites first, then shelves named Recipes, Garden through the year, For Jonas and Film photography, each with its count and the first titles on it." loading="lazy">
             <figcaption>Shelves, each with what stands on it.</figcaption>
           </figure>
-        </div>
-        <div class="words">
-          <p>Search covers the full text of every saved article. You can rename an entry, and “Use original title” brings the old one back. What you delete stays in Recently deleted for 30 days.</p>
-        </div>
-        <div class="plates">
           <figure class="plate">
             <img class="day" src="/ribband/bilder/full-text-search.webp" width="540" height="954" alt="Full-text search for the word night: six results from the Inbox and the Archive, with the matching words marked in the titles and in passages from inside the articles." loading="lazy">
             <img class="night" src="/ribband/bilder/full-text-search-dark.webp" width="540" height="954" alt="Full-text search for the word night: six results from the Inbox and the Archive, with the matching words marked in the titles and in passages from inside the articles." loading="lazy">
             <figcaption>Search for the word night, with the matches marked.</figcaption>
           </figure>
         </div>
+        <details class="fold">
+          <summary>Renaming and deleting</summary>
+          <p>You can rename an entry, and “Use original title” brings the old one back. What you delete stays in Recently deleted for 30 days.</p>
+        </details>
       </div>
     </div>
   </section>
@@ -318,17 +337,28 @@
           </figure>
         </div>
         <div class="words body">
-          <p>Text comes in seven sizes, with three line spacings and three widths, set in Literata, <span class="nb">Source Sans</span> or <span class="nb">Atkinson Hyperlegible</span>. Ribband remembers where you stopped in every article.</p>
+          <p>An article opens as clean text with its pictures, and Ribband remembers where you stopped.</p>
+          <p>Text comes in seven sizes, with three line spacings and three widths, set in Literata, <span class="nb">Source Sans</span> or <span class="nb">Atkinson Hyperlegible</span>.</p>
           <p id="three-looks">There are three looks: Light, Dark and <span class="nb">E‑ink</span>. Light and Dark can also follow your phone’s setting.</p>
-          <p>Open an article from a search result, and a find line shows your search word, the match you are at and how many there are, with keys for the previous and the next match. If the word was only in the title, the site or the tags, the line says “not in the text”.</p>
-          <p>On a tablet or an unfolded phone the tabs move to a rail at the side, and on a wide screen the list and the open article stand side by side.</p>
+          <details class="fold">
+            <summary>Search results and large screens</summary>
+            <p><span>Open an article from a search result, and a find line takes you from match to match.</span> If the word was only in the title, the site or the tags, the line says “not in the text”.</p>
+            <p>On a tablet or an unfolded phone the tabs move to a rail at the side, and on a wide screen the list and the open article stand side by side.</p>
+          </details>
         </div>
       </div>
       <div class="row">
         <div class="words">
           <h3>On an e‑ink reader</h3>
-          <p>For Android e‑readers, the e‑ink mode shows black on white without animation and splits long text into pages. The page keys and the volume keys turn pages in the reader and in the lists: Inbox, Shelves, Archive and Search. While Listen reads aloud, the volume keys set the volume.</p>
-          <p>To read an article on an e‑reader of its own, send it as EPUB: share the file to the Kindle app, a Kobo or Tolino app or your mail, send it by mail to your Kindle address, or save it to a folder. Pictures can come along, in greyscale. The Kindle address stays on your phone, and sending an article is free.</p>
+          <p>For Android e‑readers, the e‑ink mode shows black on white without animation and splits long text into pages. <span>The page keys and the volume keys turn the pages.</span></p>
+          <p>To read an article on a Kindle or another e‑reader, send it as an EPUB file. “Send to Kindle” opens a mail to your Kindle address with the file attached. Sending an article is free.</p>
+          <p class="onward"><a href="/ribband/kindle.html">How to send an article to your Kindle</a></p>
+          <details class="fold">
+            <summary>Keys and sending</summary>
+            <p><span>The keys turn pages in the reader and in the lists.</span> <span>While an article is read aloud, the volume keys set the volume.</span></p>
+            <p>“Share file” passes the EPUB file to the Kindle app, a Kobo or Tolino app, or your mail app. “Save to a folder” puts it on an e‑reader connected by USB, or in a cloud folder the e‑reader syncs with.</p>
+            <p>Pictures can come along, in greyscale. <span>The Kindle address stays on your phone.</span></p>
+          </details>
         </div>
         <div class="plates">
           <figure class="plate eink">
@@ -350,11 +380,17 @@
         <div class="words body">
           <p>Once a week an Edition is put together from your Inbox: three to six articles you have saved and not yet finished, with a cover and a contents page, sized to the reading time you choose.</p>
           <div class="cols">
-            <p>The articles are chosen by fixed rules. An article you have started comes first, a long read stands in the middle and the shortest comes last. No two articles come from the same publication. The contents page says why each article is there, such as “The long read this week” or “Fits the reading time”. An article you swap out is not chosen again for eight weeks.</p>
-            <p>It comes on Sunday, or on the day you pick, and is ready the first time you open the app that day. If you want, a notification tells you at an hour you choose.</p>
-            <p>In its settings you choose the day, a reading time of 20, 30, 45, 60 or 90 minutes, shelves that always give one article and shelves it leaves out. In an Edition you can remove an article or swap it for another.</p>
-            <p>An Edition can also go to your e‑reader as one book, with its cover, its contents and its articles. The book reads without a connection. With sync on, your other devices get the same Edition.</p>
+            <p>The articles are chosen on your device by fixed rules, and the contents page says why each one is there.</p>
+            <p>The Edition comes on Sunday, or on the day you pick.</p>
+            <p>An Edition can also go to your e‑reader as one book.</p>
           </div>
+          <details class="fold">
+            <summary>More about the Edition</summary>
+            <p>An article you have started comes first, a long read stands in the middle and the shortest comes last. No two articles come from the same publication. <span>The reasons on the contents page read like “The long read this week” or “Fits the reading time”.</span></p>
+            <p><span>An Edition is ready the first time you open the app on its day.</span> If you want, a notification tells you at an hour you choose.</p>
+            <p>In its settings you choose the day, a reading time of 20, 30, 45, 60 or 90 minutes, shelves that always give one article and shelves it leaves out. In an Edition you can remove an article or swap it for another. An article you swap out is not chosen again for eight weeks.</p>
+            <p><span>As a book, an Edition has its cover and contents page.</span> The book reads without a connection. With sync on, your other devices get the same Edition.</p>
+          </details>
         </div>
         <div class="plates pages">
           <figure class="plate">
@@ -389,14 +425,25 @@
                 <dt>Ads and analytics</dt>
                 <dd><p>None. The app contains no analytics or tracking code of its own.</p></dd>
                 <dt>Connections</dt>
-                <dd><p>The websites you save and whatever those pages load, and Google: your Drive if you sync, <span class="nb">Google Play</span> for Pro, and Android’s Safe Browsing check when you open an original page.</p><p>For a link that is not an article, platforms such as YouTube, Vimeo, Reddit or Bluesky are asked for its title and picture. Ribband also asks a saved link’s site whether the page is still there, downloads a signed file of site rules, may ask a site again for a missing picture, and asks the <span class="nb">Internet Archive</span> for a copy of a page only when you ask for one.</p></dd>
+                <dd><p>The websites you save and whatever those pages load, and Google: your Drive if you sync, <span class="nb">Google Play</span> for Pro, and Android’s Safe Browsing check when you open an original page.</p></dd>
                 <dt>Sync</dt>
-                <dd><p>Off until you turn it on. It uses a hidden folder in your <span class="nb">Google Drive</span> that only Ribband can open, and carries your articles with their text, your other links as cards, your tags and shelves, saved searches, highlights, notes and reading positions. Your Editions and their settings are synced too.</p><p>Pictures do not go through Drive; each device downloads them from their sites. On mobile data a large backlog waits for Wi‑Fi; new saves sync at once on any network.</p><p>Sync needs <span class="nb">Google Play</span> services. Pages you save with the browser extension wait in the same folder until a phone has taken them.</p></dd>
-                <dt>Import</dt>
-                <dd><p>The export files of Pocket, Instapaper and Omnivore, and your browser’s bookmark file. Each link comes with its title, the date you saved it and its tags; unread articles go to the Inbox and read ones to the Archive.</p><p>Favourites come along where the file marks them (Pocket’s does not). Browser folders can become shelves. Your Pocket highlights come too, and from an Omnivore export the article texts and highlights. Nothing is added twice.</p></dd>
+                <dd><p>Off until you turn it on. <span>It uses a hidden folder in your <span class="nb">Google Drive</span> that only Ribband can open. It carries your articles, cards, tags, shelves, highlights, notes and reading positions, and your Editions.</span></p></dd>
+                <dt id="import">Import</dt>
+                <dd><p>The export files of Pocket, Instapaper and Omnivore, and your browser’s bookmark file. Nothing is added twice.</p></dd>
                 <dt>Export</dt>
-                <dd><p>Your whole library, at any time, in one file: every article as a web page and as Markdown, with your tags, shelves and reading positions, plus a copy Ribband can import again.</p></dd>
+                <dd><p>Your whole library, at any time, in one file: every saved link as a web page and as Markdown, plus a copy Ribband can import again.</p></dd>
           </dl>
+          <div class="folds">
+            <details class="fold">
+              <summary>Other connections</summary>
+              <p>For a link that is not an article, platforms such as YouTube, Vimeo, Reddit or Bluesky are asked for its title and picture. <span>Ribband also asks a saved link’s site whether the page is still there and may ask a site again for a missing picture. It downloads a signed file of site rules. It asks the <span class="nb">Internet Archive</span> for a copy of a page only when you ask for one.</span></p>
+            </details>
+            <details class="fold">
+              <summary>More on sync</summary>
+              <p>Pictures do not go through Drive; each device downloads them from their sites. <span>A large backlog waits for Wi‑Fi; new saves also sync on mobile data.</span></p>
+              <p>Sync needs <span class="nb">Google Play</span> services. Pages you save with the browser extension wait in the same folder until a phone has taken them.</p>
+            </details>
+          </div>
           <p class="quiet">The <a href="/ribband/privacy.html">privacy policy</a> says all of this in full.</p>
         </div>
         <div class="plates library">
@@ -421,7 +468,9 @@
         <p class="rail" aria-hidden="true">5</p>
         <div class="words">
           <h2>What is free, <span class="nb">and what</span> Pro adds</h2>
-          <p>Pro is a single purchase through <span class="nb">Google Play</span>. Features that are free now stay free. Full‑text search of every saved article, which some read‑later apps sell only with a subscription, is free here and works offline, and so are the e‑ink mode and import and export. The <a href="/ribband/compare.html">comparison page</a> puts Ribband next to other read‑later apps.</p>
+          <p>Pro is a single purchase through <span class="nb">Google Play</span>. Features that are free now stay free.</p>
+          <p>Full‑text search is free and works offline. Some read‑later apps sell it only with a subscription.</p>
+          <p>The <a href="/ribband/compare.html">comparison page</a> puts Ribband next to other read‑later apps.</p>
         </div>
       </div>
       <div class="offer">
@@ -473,7 +522,7 @@
         </div>
         <div>
           <h3>Can Ribband replace Pocket?</h3>
-          <p>For keeping and reading your list, yes. You save from the share menu on your phone or with the browser extension on a computer, read articles offline as clean text, keep any other link as a card, and keep order with tags, Favourites, the Archive and full‑text search; with Pro, Listen reads articles aloud. Your Pocket export file can be imported.</p>
+          <p>For keeping and reading your list, yes. You save from the share menu on your phone or with the browser extension on a computer, read articles offline as clean text, keep any other link as a card, and <span>keep things in order with tags</span>, Favourites, the Archive and full‑text search; with Pro, Listen reads articles aloud. Your Pocket export file can be imported.</p>
           <p>What Ribband does not have is a web version or recommended stories. The app runs on Android only and without an account; a second Android device keeps up through <span class="nb">Google Drive</span>.</p>
         </div>
         <div>
@@ -487,13 +536,13 @@
           <p>A free one, for Chrome, Edge, Brave, Opera and Vivaldi, and one for Firefox. A click saves the page you are reading to Ribband on your phone, through <span class="nb">Google Drive</span>, so sync has to be on.</p>
           <p>The page arrives as your browser had loaded it, without what you typed into it. Your phone loads its pictures from the site, so a picture the site shows only to signed-in readers can be missing.</p>
         </div>
-        <div>
+        <div id="import-faq">
           <h3>Can I bring my list from Pocket, Instapaper or Omnivore?</h3>
-          <p>Ribband imports the links from their export files, with titles, dates and tags, read and unread kept apart, and favourites where the file marks them. Your Pocket highlights come too; from Omnivore also the article texts and highlights. Your browser’s bookmark file can also be imported.</p>
+          <p>Ribband imports the links from their export files, with titles, dates and tags, read and unread kept apart, and favourites where the file marks them. <span>Instapaper exports your list as a CSV file from its website, in Settings.</span> Your Pocket highlights come too; from Omnivore also the article texts and highlights. Your browser’s bookmark file can also be imported. <span>Browser folders can become shelves.</span></p>
         </div>
         <div>
           <h3>Does it work on an e‑ink reader?</h3>
-          <p>Ribband runs on Android e‑readers. The e‑ink mode is black on white with no animation, shows long text in pages, and lets the page keys and volume keys turn them. Pro and sync need <span class="nb">Google Play</span>, which many e‑readers do not have.</p>
+          <p>Ribband runs on Android e‑readers. The e‑ink mode is black on white with no animation, shows long text in pages, and lets the page keys and volume keys turn them. Pro and sync need <span class="nb">Google Play</span>, which many e‑readers do not have. <span>To read on a Kindle, <a href="/ribband/kindle.html">send an article as EPUB</a>.</span></p>
         </div>
         <div>
           <h3>What is the weekly Edition?</h3>
@@ -510,7 +559,7 @@
         <div>
           <h3>What if Ribband stops?</h3>
           <p>Your library is on your device and, with sync, in <span class="nb">Google Drive</span>, not on a server of mine.</p>
-          <p>Export everything writes one file with every link in your Inbox and Archive as a web page and as a Markdown file, which open in any browser or text editor, and a README that says what is where. The <a href="/ribband/export-format.html">format of that file</a> is documented in full.</p>
+          <p>Export everything writes one file with every link in your Inbox and Archive as a web page and as a Markdown file, which open in any browser or text editor, and a README that says what is where. <span>The file also holds your tags, shelves and reading positions.</span> The <a href="/ribband/export-format.html">format of that file</a> is documented in full.</p>
         </div>
       </div>
     </div>

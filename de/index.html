@@ -9,7 +9,7 @@
 <link rel="icon" type="image/png" sizes="512x512" href="/ribband/bilder/icon-512.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/ribband/bilder/icon-180.png">
 <title>Ribband: Später-lesen-App für Android, offline, ohne Konto</title>
-<meta name="description" content="Artikel und Links aus jeder App speichern. Artikel bleiben als klarer Text offline lesbar. Ohne Konto, ohne Werbung. Für Android und E-Reader.">
+<meta name="description" content="Links aus jeder App speichern, Artikel offline lesen. Kostenlos, ohne Werbung. Importiert Pocket-, Instapaper- und Omnivore-Exporte. Für Android und E-Reader.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://tobiaskummer.de/ribband/de/">
 <link rel="alternate" hreflang="en" href="https://tobiaskummer.de/ribband/">
@@ -104,7 +104,7 @@
           "name": "Brauche ich ein Konto?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Nein. Es gibt keine Anmeldung und keinen Server, bei dem du dich anmelden müsstest. Deine Bibliothek bleibt auf deinem Gerät; die Synchronisierung läuft, wenn du sie willst, über Google Drive."
+            "text": "Nein. Es gibt keine Registrierung und keinen Server, bei dem du dich anmelden müsstest. Deine Bibliothek bleibt auf deinem Gerät; die Synchronisierung läuft, wenn du sie willst, über Google Drive."
           }
         },
         {
@@ -144,7 +144,7 @@
           "name": "Kann ich meine Leseliste aus Pocket, Instapaper oder Omnivore mitnehmen?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Ribband übernimmt die Links aus ihren Exportdateien, mit Titel, Datum und Schlagwörtern, Gelesenes und Ungelesenes getrennt, und Favoriten, wo die Datei sie kennzeichnet. Deine Markierungen aus Pocket kommen auch mit, aus Omnivore dazu die Artikeltexte und Markierungen. Auch die Lesezeichendatei deines Browsers lässt sich importieren."
+            "text": "Ribband übernimmt die Links aus ihren Exportdateien, mit Titel, Datum und Schlagwörtern, Gelesenes und Ungelesenes getrennt, und Favoriten, wo die Datei sie kennzeichnet. Instapaper exportiert deine Liste auf seiner Website unter Einstellungen als CSV-Datei. Deine Markierungen aus Pocket kommen auch mit, aus Omnivore dazu die Artikeltexte und Markierungen. Auch die Lesezeichendatei deines Browsers lässt sich importieren. Ordner aus dem Browser können zu Regalen werden."
           }
         },
         {
@@ -152,7 +152,7 @@
           "name": "Läuft Ribband auf einem E-Reader?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Ribband läuft auf Android-E-Readern. Der E-Ink-Modus zeigt Schwarz auf Weiß ohne Animation, blättert in Seiten statt zu scrollen, und Blätter- und Lautstärketasten blättern um. Pro und die Synchronisierung brauchen Google Play, das vielen E-Readern fehlt."
+            "text": "Ribband läuft auf Android-E-Readern. Der E-Ink-Modus zeigt Schwarz auf Weiß ohne Animation, blättert in Seiten statt zu scrollen, und Blätter- und Lautstärketasten blättern um. Pro und die Synchronisierung brauchen Google Play, das vielen E-Readern fehlt. Für einen Kindle sendest du einen Artikel als EPUB."
           }
         },
         {
@@ -184,7 +184,7 @@
           "name": "Was ist, wenn es Ribband nicht mehr gibt?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Deine Bibliothek liegt auf deinem Gerät und, mit Synchronisierung, in Google Drive, nicht auf einem Server von mir. „Alles exportieren“ schreibt eine Datei mit jedem Link aus Eingang und Archiv als Webseite und als Markdown-Datei, die jeder Browser und jeder Texteditor öffnet, dazu eine README-Datei, die sagt, was wo liegt. Das Format dieser Datei ist vollständig beschrieben, auf Englisch."
+            "text": "Deine Bibliothek liegt auf deinem Gerät und, mit Synchronisierung, in Google Drive, nicht auf einem Server von mir. „Alles exportieren“ schreibt eine Datei mit jedem Link aus Eingang und Archiv als Webseite und als Markdown-Datei, die jeder Browser und jeder Texteditor öffnet, dazu eine README-Datei, die sagt, was wo liegt. In der Datei stehen auch deine Schlagwörter, Regale und Lesepositionen. Das Format dieser Datei ist vollständig beschrieben, auf Englisch."
           }
         }
       ]
@@ -218,7 +218,7 @@
           </div>
           <!-- /erweiterung -->
         </div>
-        <p class="facts">Für Android. Kostenlos, mit einem freiwilligen Kauf. <span class="nb">Auf Deutsch und Englisch.</span></p>
+        <p class="facts">Für Android. <span>Kostenlos, mit einem optionalen Kauf.</span> <span class="nb">Auf Deutsch und Englisch.</span></p>
       </div>
       <figure class="plate cover">
         <picture><source media="(max-width: 599.98px)" srcset="/ribband/bilder/leser-phone.webp" width="720" height="825"><img class="day" src="/ribband/bilder/leser.webp" width="848" height="1547" alt="Die erste Seite eines gespeicherten Artikels im Leser, im hellen Erscheinungsbild: die Rubrik Feld &amp; Furche, der Titel Der letzte Sommer der wandernden Lohndrescher, Vorspann, Autor und Lesezeit, das Bild eines Weizenfelds mit einem Hof unter tiefer Sonne mit seiner Bildunterschrift und der Anfang des Textes unter einer großen Initiale."></picture>
@@ -227,6 +227,16 @@
         <figcaption>Ein gespeicherter Artikel, im Leser geöffnet.</figcaption>
       </figure>
       <p class="lead">Ribband ist eine App zum späteren Lesen für Android. Du teilst einen Link aus jeder App, und er liegt in deinem Eingang. Ein Artikel wird als Text mit seinen Bildern aufgehoben und lässt sich offline lesen. Andere Links, etwa Videos, werden als Karten aufgehoben. Ribband braucht kein Konto. Die Synchronisierung ist freiwillig und nutzt dein eigenes Google-Konto.</p>
+      <aside class="moving" aria-labelledby="moving">
+        <h2 id="moving">Wechsel von Pocket, Instapaper oder Omnivore</h2>
+        <p>Ribband importiert die Exportdateien von Pocket, Instapaper und Omnivore. Pocket und Omnivore wurden eingestellt, ihre Dateien lassen sich nicht mehr herunterladen. Eine Datei, die du vorher gesichert hast, lässt sich weiterhin importieren.</p>
+        <details class="fold">
+          <summary>Was übernommen wird</summary>
+          <p>Titel, Datum und Schlagwörter der Links bleiben erhalten. Ungelesenes landet im Eingang, Gelesenes im Archiv.</p>
+          <p>Markierungen aus Pocket kommen mit, aus Omnivore auch die Artikeltexte und Markierungen. Dateien von Pocket und Instapaper enthalten Links, keine Texte. Darum lädt die App jeden Text neu aus dem heutigen Web.</p>
+        </details>
+        <p class="to"><a href="#import-faq">Mehr zum Import</a></p>
+      </aside>
     </div>
   </section>
 
@@ -236,7 +246,7 @@
         <p class="rail" aria-hidden="true">1</p>
         <div class="words">
           <h2>Link teilen, <span class="nb">und er</span> ist gespeichert</h2>
-          <p>Im Teilen-Menü jeder App steht „In Ribband aufheben“. Der Link ist sofort gespeichert, auch ohne Netz; den Text holt die App, sobald wieder eine Verbindung da ist. Was kein Artikel ist, etwa ein Video, ein Post oder eine Shopseite, kommt als Karte mit Titel, Beschreibung und Bild in die Liste; die Karte öffnet die Seite, wenn du online bist, und behält, was die Seite zeigte, auch wenn es sie nicht mehr gibt. Lässt sich der Text einer Seite nicht aufheben, zeigt Ribband die Originalseite.</p>
+          <p>Im Teilen-Menü jeder App steht „In Ribband aufheben“. <span>Der Link ist sofort gespeichert, auch ohne Netz. Den Text holt die App, sobald wieder eine Verbindung da ist. Links, die keine Artikel sind, etwa Videos, werden als Karten mit Titel und Bild aufgehoben.</span></p>
         </div>
         <div class="plates">
           <figure class="plate slip">
@@ -249,12 +259,17 @@
             <figcaption>Der Eingang, oben der Artikel, den du gerade liest.</figcaption>
           </figure>
         </div>
+        <details class="fold">
+          <summary>Mehr zum Speichern</summary>
+          <p>Eine Karte öffnet ihre Seite, wenn du online bist. Ist die Seite nicht mehr online, zeigt die Karte, was beim Speichern zu sehen war.</p>
+          <p>Lässt sich der Text einer Seite nicht aufheben, zeigt Ribband die Originalseite.</p>
+        </details>
       </div>
       <div class="row" id="browser">
         <div class="words">
           <h3>Aus dem Browser am Computer</h3>
-          <p>Mit der Browser-Erweiterung von Ribband speicherst du am Computer mit einem Klick die Seite, die du gerade liest. Sie schickt die Seite so, wie dein Browser sie geladen hat: Ein Artikel, den du lesen kannst, weil du bei der Website angemeldet bist, kommt vollständig an. Die Erweiterung legt sie in Ribbands versteckten Ordner in deinem <span class="nb">Google Drive</span>; dein Handy holt sie dort beim nächsten Synchronisieren ab und speichert sie wie einen geteilten Link, mit den Schlagwörtern und dem Regal, die du beim Speichern gewählt hast.</p>
-          <p>Die Erweiterung ist kostenlos und braucht die Synchronisierung in Ribband auf deinem Handy. Wenn du auf ihren Knopf klickst, liest sie den offenen Tab. An mich schickt sie nichts. Es gibt sie für Chrome, Edge, Brave, Opera und Vivaldi und für Firefox.</p>
+          <p>Am Computer speichert die Browser-Erweiterung von Ribband mit einem Klick die Seite, die du gerade liest. Die Seite kommt über dein <span class="nb">Google Drive</span> auf dein Handy. Dafür muss in Ribband die Synchronisierung eingeschaltet sein.</p>
+          <p><span>Die Erweiterung ist kostenlos. Es gibt sie für Chrome, Edge, Brave, Opera und Vivaldi und für Firefox.</span> <span>Wenn du auf ihr Symbol klickst, liest sie den offenen Tab.</span> An mich schickt sie nichts.</p>
           <!-- erweiterung kapitel: geschrieben von store/tools/pages.py aus store/pages.json -->
           <div class="stores">
             <a class="store" href="https://chromewebstore.google.com/detail/eplppabnilephpadfkliilejkngfnljc"><img class="store-badge chrome" src="/ribband/bilder/chrome-web-store-badge.png" width="496" height="150" alt="Im Chrome Web Store verfügbar" loading="lazy"></a>
@@ -268,27 +283,31 @@
             <figcaption>Das Fenster der Erweiterung nach dem Speichern.</figcaption>
           </figure>
         </div>
+        <details class="fold">
+          <summary>Was die Erweiterung sendet</summary>
+          <p>Die Erweiterung schickt die Seite so, wie dein Browser sie geladen hat. Der Text eines Artikels, den du lesen kannst, weil du bei der Website angemeldet bist, kommt deshalb vollständig an. Dein Handy speichert die Seite beim nächsten Synchronisieren, mit den Schlagwörtern und dem Regal, die du gewählt hast.</p>
+        </details>
       </div>
       <div class="row shelf">
         <div class="words">
           <h3>Eingang, Regal, Archiv</h3>
           <p>Neues landet im Eingang, Gelesenes im Archiv. Ein Regal hält Artikel in einer Reihenfolge, die du bestimmst, zum Beispiel für eine Reise. Schlagwörter gelten für alle Listen und Regale.</p>
+          <p>Die Suche erfasst den ganzen Text jedes gespeicherten Artikels.</p>
         </div>
-        <div class="plates">
+        <div class="plates pair">
           <figure class="plate">
             <img src="/ribband/bilder/regal.webp" width="540" height="1170" alt="Der Reiter Regal: zuerst die Favoriten, dann Regale namens Rezepte, Gartenarbeit übers ganze Jahr, Für Jonas und Analogfotografie und Dunkelkammer, jedes mit seiner Zahl und den ersten Titeln." loading="lazy">
             <figcaption>Die Regale, jedes mit dem, was darin steht.</figcaption>
           </figure>
-        </div>
-        <div class="words">
-          <p>Die Suche erfasst den ganzen Text jedes gespeicherten Artikels. Einträge lassen sich umbenennen; „Originaltitel verwenden“ holt den alten Titel zurück. Was du löschst, bleibt 30 Tage unter „Kürzlich gelöscht“.</p>
-        </div>
-        <div class="plates">
           <figure class="plate">
             <img src="/ribband/bilder/volltextsuche.webp" width="540" height="1059" alt="Volltextsuche nach nacht: sechs Ergebnisse aus Eingang und Archiv, die gefundenen Wörter in den Titeln und in Stellen aus den Artikeltexten markiert." loading="lazy">
             <figcaption>Suche nach dem Wort nacht, die Treffer markiert.</figcaption>
           </figure>
         </div>
+        <details class="fold">
+          <summary>Umbenennen und Löschen</summary>
+          <p>Einträge lassen sich umbenennen; „Originaltitel verwenden“ holt den alten Titel zurück. Was du löschst, bleibt 30 Tage unter „Kürzlich gelöscht“.</p>
+        </details>
       </div>
     </div>
   </section>
@@ -315,17 +334,28 @@
           </figure>
         </div>
         <div class="words body">
-          <p>Die Schrift gibt es in sieben Größen, mit drei Zeilenabständen und drei Textbreiten, in Literata, <span class="nb">Source Sans</span> oder <span class="nb">Atkinson Hyperlegible</span>. Ribband merkt sich, wo du in jedem Artikel aufgehört hast.</p>
+          <p>Ein Artikel öffnet sich als klarer Text mit seinen Bildern, und Ribband merkt sich, wo du aufgehört hast.</p>
+          <p>Die Schrift gibt es in sieben Größen, mit drei Zeilenabständen und drei Textbreiten, in Literata, <span class="nb">Source Sans</span> oder <span class="nb">Atkinson Hyperlegible</span>.</p>
           <p id="drei-bilder">Drei Erscheinungsbilder stehen zur Wahl: Hell, Dunkel und <span class="nb">E‑Ink</span>. Hell und Dunkel können sich auch nach der Einstellung deines Handys richten.</p>
-          <p>Öffnest du einen Artikel aus einem Suchergebnis, zeigt eine Suchzeile dein Suchwort, den Treffer, bei dem du bist, und wie viele es gibt, mit Tasten zum vorigen und zum nächsten Treffer. Stand das Wort nur im Titel, in der Website oder in den Schlagwörtern, steht in der Zeile „nicht im Text“.</p>
-          <p>Auf einem Tablet oder einem aufgeklappten Handy rücken die Reiter in eine Leiste am Rand, und auf einem breiten Bildschirm stehen die Liste und der offene Artikel nebeneinander.</p>
+          <details class="fold">
+            <summary>Suchtreffer und große Bildschirme</summary>
+            <p><span>Öffnest du einen Artikel aus einem Suchergebnis, führt dich eine Suchzeile von Treffer zu Treffer.</span> Stand das Wort nur im Titel, in der Website oder in den Schlagwörtern, steht in der Zeile „nicht im Text“.</p>
+            <p>Auf einem Tablet oder einem aufgeklappten Handy rücken die Reiter in eine Leiste am Rand, und auf einem breiten Bildschirm stehen die Liste und der offene Artikel nebeneinander.</p>
+          </details>
         </div>
       </div>
       <div class="row">
         <div class="words">
           <h3>Auf dem E‑Reader</h3>
-          <p>Auf Android-E‑Readern zeigt der E‑Ink-Modus Schwarz auf Weiß ohne Animation und teilt langen Text in Seiten. Blättertasten und Lautstärketasten blättern um, im Artikel und in den Listen: Eingang, Regal, Archiv und Suche. Während vorgelesen wird, regeln die Lautstärketasten die Lautstärke.</p>
-          <p>Um einen Artikel auf einem eigenen E‑Reader zu lesen, sendest du ihn als EPUB: als Datei an die Kindle-App, eine Kobo- oder Tolino-App oder per Mail, per Mail an deine Kindle-Adresse oder in einen Ordner. Bilder können mitkommen, in Graustufen. Die Kindle-Adresse bleibt auf deinem Handy, und einen Artikel zu senden ist kostenlos.</p>
+          <p>Auf Android-E‑Readern zeigt der E‑Ink-Modus Schwarz auf Weiß ohne Animation und teilt langen Text in Seiten. <span>Blättertasten und Lautstärketasten blättern um.</span></p>
+          <p>Um einen Artikel auf einem Kindle oder einem anderen E‑Reader zu lesen, sendest du ihn als EPUB-Datei. „An Kindle senden“ öffnet eine Mail an deine Kindle-Adresse, mit der Datei im Anhang. Einen Artikel zu senden ist kostenlos.</p>
+          <p class="onward"><a href="/ribband/de/kindle.html">So sendest du einen Artikel an deinen Kindle</a></p>
+          <details class="fold">
+            <summary>Tasten und Senden</summary>
+            <p><span>Die Tasten blättern im Artikel und in den Listen.</span> Während vorgelesen wird, regeln die Lautstärketasten die Lautstärke.</p>
+            <p>„Datei teilen“ gibt die EPUB-Datei an die Kindle-App, eine Kobo- oder Tolino-App oder deine Mail-App weiter. „In einem Ordner speichern“ legt sie auf einen per USB verbundenen E‑Reader oder in einen Cloud-Ordner, mit dem er abgleicht.</p>
+            <p>Bilder können mitkommen, in Graustufen. <span>Die Kindle-Adresse bleibt auf deinem Handy.</span></p>
+          </details>
         </div>
         <div class="plates">
           <figure class="plate eink">
@@ -347,11 +377,17 @@
         <div class="words body">
           <p>Einmal pro Woche entsteht aus deinem Eingang eine Ausgabe: drei bis sechs Artikel, die du gespeichert und noch nicht zu Ende gelesen hast, mit Titelseite und Inhalt, passend zu der Lesezeit, die du wählst.</p>
           <div class="cols">
-            <p>Die Artikel werden nach festen Regeln auf deinem Gerät ausgewählt. Ein angefangener Artikel steht vorn, ein langer in der Mitte und der kürzeste am Schluss. Aus einer Publikation kommt höchstens ein Artikel. Im Inhalt steht, warum jeder Artikel dabei ist, etwa „Der lange Artikel dieser Woche“ oder „Passt noch in die Lesezeit“. Einen ausgetauschten Artikel nimmt die Ausgabe acht Wochen lang nicht wieder auf.</p>
-            <p>Sie kommt am Sonntag oder an dem Tag, den du bestimmst, und liegt bereit, wenn du die App an dem Tag zum ersten Mal öffnest. Wenn du willst, sagt dir eine Mitteilung Bescheid, zu einer Uhrzeit, die du wählst.</p>
-            <p>In ihren Einstellungen wählst du den Tag, eine Lesezeit von 20, 30, 45, 60 oder 90 Minuten, Regale, aus denen immer ein Artikel kommt, und Regale, die sie auslässt. In einer Ausgabe kannst du einen Artikel herausnehmen oder gegen einen anderen tauschen.</p>
-            <p>Eine Ausgabe kann auch als ein Buch auf deinen E‑Reader gehen, mit Titelseite, Inhalt und ihren Artikeln. Das Buch lässt sich ohne Netz lesen. Mit Synchronisierung bekommen deine anderen Geräte dieselbe Ausgabe.</p>
+            <p>Die Artikel werden nach festen Regeln auf deinem Gerät ausgewählt, und im Inhalt steht, warum jeder dabei ist.</p>
+            <p>Die Ausgabe kommt am Sonntag oder an dem Tag, den du bestimmst.</p>
+            <p>Eine Ausgabe lässt sich auch als ein Buch an deinen E‑Reader senden.</p>
           </div>
+          <details class="fold">
+            <summary>Mehr zur Ausgabe</summary>
+            <p>Ein angefangener Artikel steht vorn, ein langer in der Mitte und der kürzeste am Schluss. Aus einer Publikation kommt höchstens ein Artikel. <span>Die Gründe im Inhalt lauten etwa „Der lange Artikel dieser Woche“ oder „Passt noch in die Lesezeit“.</span></p>
+            <p><span>Eine Ausgabe liegt bereit, wenn du die App an ihrem Tag zum ersten Mal öffnest.</span> Wenn du willst, sagt dir eine Mitteilung Bescheid, zu einer Uhrzeit, die du wählst.</p>
+            <p>In ihren Einstellungen wählst du den Tag, eine Lesezeit von 20, 30, 45, 60 oder 90 Minuten, Regale, aus denen immer ein Artikel kommt, und Regale, die sie auslässt. In einer Ausgabe kannst du einen Artikel herausnehmen oder gegen einen anderen tauschen. Einen ausgetauschten Artikel nimmt die Ausgabe acht Wochen lang nicht wieder auf.</p>
+            <p><span>Als Buch hat eine Ausgabe ihre Titelseite und ihren Inhalt.</span> Das Buch lässt sich ohne Netz lesen. Mit Synchronisierung bekommen deine anderen Geräte dieselbe Ausgabe.</p>
+          </details>
         </div>
         <div class="plates pages">
           <figure class="plate">
@@ -386,14 +422,25 @@
                 <dt>Werbung und Auswertung</dt>
                 <dd><p>Gibt es nicht. In der App steckt weder Werbung noch eigener Code, der deine Nutzung auswertet oder dich verfolgt.</p></dd>
                 <dt>Verbindungen</dt>
-                <dd><p>Zu den Websites, die du speicherst, und zu dem, was diese Seiten laden, und zu Google: zu deinem Drive, wenn du synchronisierst, zu <span class="nb">Google Play</span> für Pro und zur Safe‑Browsing‑Prüfung von Android, wenn du eine Originalseite öffnest.</p><p>Für einen Link, der kein Artikel ist, fragt Ribband Plattformen wie YouTube, Vimeo, Reddit oder Bluesky nach Titel und Bild. Außerdem fragt die App die Website eines gespeicherten Links, ob es die Seite noch gibt, lädt eine signierte Datei mit Regeln für Websites, fragt eine Website unter Umständen noch einmal nach einem fehlenden Bild und fragt das <span class="nb">Internet Archive</span> nach einer Kopie einer Seite nur, wenn du danach suchen lässt.</p></dd>
+                <dd><p>Ribband verbindet sich mit den Websites, die du speicherst, und mit dem, was diese Seiten laden. Dazu kommt Google: dein Drive, wenn du synchronisierst, <span class="nb">Google Play</span> für Pro und die Safe‑Browsing‑Prüfung von Android, wenn du eine Originalseite öffnest.</p></dd>
                 <dt>Synchronisierung</dt>
-                <dd><p>Aus, bis du sie einschaltest. Sie nutzt einen versteckten Ordner in deinem <span class="nb">Google Drive</span>, den nur Ribband öffnen kann. Darin liegen deine Artikel mit ihrem Text, deine anderen Links als Karten, deine Regale und Schlagwörter, gespeicherte Suchen, Markierungen, Notizen und Lesepositionen. <span>Auch deine Ausgaben und ihre Einstellungen werden synchronisiert.</span></p><p>Bilder gehen nicht über Drive; jedes Gerät lädt sie selbst von ihren Websites. Über mobile Daten wartet ein großer Rückstand auf WLAN; Neues wird in jedem Netz sofort synchronisiert.</p><p>Die Synchronisierung braucht die Google-Play-Dienste. Seiten, die du mit der Browser-Erweiterung speicherst, warten im selben Ordner, bis ein Handy sie abgeholt hat.</p></dd>
-                <dt>Import</dt>
-                <dd><p>Die Exportdateien von Pocket, Instapaper und Omnivore und die Lesezeichendatei deines Browsers. Jeder Link kommt mit seinem Titel, dem Datum, an dem du ihn gespeichert hast, und deinen Schlagwörtern; Ungelesenes landet im Eingang, Gelesenes im Archiv.</p><p>Favoriten kommen mit, wo die Datei sie kennzeichnet (Pockets Datei tut das nicht). Ordner aus dem Browser können zu Regalen werden. Deine Markierungen aus Pocket kommen auch mit, aus einem Omnivore-Export die Artikeltexte und Markierungen. Doppelt wird nichts angelegt.</p></dd>
+                <dd><p>Aus, bis du sie einschaltest. Sie nutzt einen versteckten Ordner in deinem <span class="nb">Google Drive</span>, den nur Ribband öffnen kann. <span>Darin liegen deine Artikel, Karten, Schlagwörter, Regale, Markierungen, Notizen und Lesepositionen und deine Ausgaben.</span></p></dd>
+                <dt id="import">Import</dt>
+                <dd><p>Die Exportdateien von Pocket, Instapaper und Omnivore und die Lesezeichendatei deines Browsers. Doppelt wird nichts angelegt.</p></dd>
                 <dt>Export</dt>
-                <dd><p>Deine ganze Bibliothek, jederzeit, in einer Datei: jeder Artikel als Webseite und als Markdown, mit Schlagwörtern, Regalen und Lesepositionen, dazu eine Kopie, die Ribband wieder importieren kann.</p></dd>
+                <dd><p>Deine ganze Bibliothek, jederzeit, in einer Datei: jeder gespeicherte Link als Webseite und als Markdown, dazu eine Kopie, die Ribband wieder importieren kann.</p></dd>
           </dl>
+          <div class="folds">
+            <details class="fold">
+              <summary>Weitere Verbindungen</summary>
+              <p>Für einen Link, der kein Artikel ist, fragt Ribband Plattformen wie YouTube, Vimeo, Reddit oder Bluesky nach Titel und Bild. <span>Außerdem fragt die App die Website eines gespeicherten Links, ob es die Seite noch gibt, und fragt eine Website unter Umständen noch einmal nach einem fehlenden Bild. Sie lädt eine signierte Datei mit Regeln für Websites. Das <span class="nb">Internet Archive</span> fragt sie nach einer Kopie einer Seite nur, wenn du danach suchen lässt.</span></p>
+            </details>
+            <details class="fold">
+              <summary>Mehr zur Synchronisierung</summary>
+              <p>Bilder gehen nicht über Drive; jedes Gerät lädt sie selbst von ihren Websites. <span>Ein großer Rückstand wartet auf WLAN; Neues wird auch über mobile Daten synchronisiert.</span></p>
+              <p>Die Synchronisierung braucht die Google-Play-Dienste. Seiten, die du mit der Browser-Erweiterung speicherst, warten im selben Ordner, bis ein Handy sie abgeholt hat.</p>
+            </details>
+          </div>
           <p class="quiet">Vollständig steht das alles in der <a href="/ribband/datenschutz.html">Datenschutzerklärung</a>.</p>
         </div>
         <div class="plates library">
@@ -416,7 +463,9 @@
         <p class="rail" aria-hidden="true">5</p>
         <div class="words">
           <h2>Was kostenlos ist <span class="nb">und was</span> Pro dazugibt</h2>
-          <p>Pro ist ein einmaliger Kauf über <span class="nb">Google Play</span>. Was jetzt kostenlos ist, bleibt kostenlos. Die Volltextsuche in jedem gespeicherten Artikel, die manche Apps zum späteren Lesen nur im Abo anbieten, ist hier kostenlos und geht auch offline, ebenso der E‑Ink-Modus sowie Import und Export. Die <a href="/ribband/de/vergleich.html">Vergleichsseite</a> stellt Ribband neben andere Apps zum späteren Lesen.</p>
+          <p>Pro ist ein einmaliger Kauf über <span class="nb">Google Play</span>. Was jetzt kostenlos ist, bleibt kostenlos.</p>
+          <p>Die Volltextsuche ist kostenlos und geht auch offline. Manche Apps zum späteren Lesen bieten sie nur im Abo an.</p>
+          <p>Die <a href="/ribband/de/vergleich.html">Vergleichsseite</a> stellt Ribband neben andere Apps zum späteren Lesen.</p>
         </div>
       </div>
       <div class="offer">
@@ -460,7 +509,7 @@
       <div class="questions">
         <div>
           <h3>Brauche ich ein Konto?</h3>
-          <p>Nein. Es gibt keine Anmeldung und keinen Server, bei dem du dich anmelden müsstest. Deine Bibliothek bleibt auf deinem Gerät; die Synchronisierung läuft, wenn du sie willst, über <span class="nb">Google Drive</span>.</p>
+          <p>Nein. <span>Es gibt keine Registrierung und keinen Server, bei dem du dich anmelden müsstest.</span> Deine Bibliothek bleibt auf deinem Gerät; die Synchronisierung läuft, wenn du sie willst, über <span class="nb">Google Drive</span>.</p>
         </div>
         <div>
           <h3>Funktioniert die App offline?</h3>
@@ -482,13 +531,13 @@
           <p>Eine kostenlose für Chrome, Edge, Brave, Opera und Vivaldi und eine für Firefox. Ein Klick speichert die Seite, die du gerade liest, über <span class="nb">Google Drive</span> in Ribband auf deinem Handy; die Synchronisierung muss dafür eingeschaltet sein.</p>
           <p>Die Seite kommt so an, wie dein Browser sie geladen hatte, ohne das, was du hineingetippt hast. Die Bilder lädt dein Handy von der Website, darum kann ein Bild fehlen, das die Website nur angemeldeten Lesern zeigt.</p>
         </div>
-        <div>
+        <div id="import-faq">
           <h3>Kann ich meine Leseliste aus Pocket, Instapaper oder Omnivore mitnehmen?</h3>
-          <p>Ribband übernimmt die Links aus ihren Exportdateien, mit Titel, Datum und Schlagwörtern, Gelesenes und Ungelesenes getrennt, und Favoriten, wo die Datei sie kennzeichnet. Deine Markierungen aus Pocket kommen auch mit, aus Omnivore dazu die Artikeltexte und Markierungen. Auch die Lesezeichendatei deines Browsers lässt sich importieren.</p>
+          <p>Ribband übernimmt die Links aus ihren Exportdateien, mit Titel, Datum und Schlagwörtern, Gelesenes und Ungelesenes getrennt, und Favoriten, wo die Datei sie kennzeichnet. <span>Instapaper exportiert deine Liste auf seiner Website unter Einstellungen als CSV-Datei.</span> Deine Markierungen aus Pocket kommen auch mit, aus Omnivore dazu die Artikeltexte und Markierungen. Auch die Lesezeichendatei deines Browsers lässt sich importieren. <span>Ordner aus dem Browser können zu Regalen werden.</span></p>
         </div>
         <div>
           <h3>Läuft Ribband auf einem E‑Reader?</h3>
-          <p>Ribband läuft auf Android-E‑Readern. Der E‑Ink-Modus zeigt Schwarz auf Weiß ohne Animation, blättert in Seiten statt zu scrollen, und Blätter- und Lautstärketasten blättern um. Pro und die Synchronisierung brauchen <span class="nb">Google Play</span>, das vielen E‑Readern fehlt.</p>
+          <p>Ribband läuft auf Android-E‑Readern. Der E‑Ink-Modus zeigt Schwarz auf Weiß ohne Animation, blättert in Seiten statt zu scrollen, und Blätter- und Lautstärketasten blättern um. Pro und die Synchronisierung brauchen <span class="nb">Google Play</span>, das vielen E‑Readern fehlt. <span>Für einen Kindle <a href="/ribband/de/kindle.html">sendest du einen Artikel als EPUB</a>.</span></p>
         </div>
         <div>
           <h3>Was ist die wöchentliche Ausgabe?</h3>
@@ -505,7 +554,7 @@
         <div>
           <h3>Was ist, wenn es Ribband nicht mehr gibt?</h3>
           <p>Deine Bibliothek liegt auf deinem Gerät und, mit Synchronisierung, in <span class="nb">Google Drive</span>, nicht auf einem Server von mir.</p>
-          <p>„Alles exportieren“ schreibt eine Datei mit jedem Link aus Eingang und Archiv als Webseite und als Markdown-Datei, die jeder Browser und jeder Texteditor öffnet, dazu eine README-Datei, die sagt, was wo liegt. Das <a href="/ribband/export-format.html" hreflang="en">Format dieser Datei</a> ist vollständig beschrieben, auf Englisch.</p>
+          <p>„Alles exportieren“ schreibt eine Datei mit jedem Link aus Eingang und Archiv als Webseite und als Markdown-Datei, die jeder Browser und jeder Texteditor öffnet, dazu eine README-Datei, die sagt, was wo liegt. <span>In der Datei stehen auch deine Schlagwörter, Regale und Lesepositionen.</span> Das <a href="/ribband/export-format.html" hreflang="en">Format dieser Datei</a> ist vollständig beschrieben, auf Englisch.</p>
         </div>
       </div>
     </div>
