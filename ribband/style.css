@@ -691,16 +691,23 @@ main { hanging-punctuation: first allow-end; }
 @media (min-width: 47.5em) { .offer { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
 #pro .wrap > .quiet { max-width: none; }
 
-/* --- Questions: a grid that runs row by row ------------------------------------------------ */
-
-.questions { margin-top: 3rem; display: grid; grid-template-columns: minmax(0, 1fr); row-gap: 2.5rem; }
-.questions > div { max-width: var(--measure); }
-/* Idea E (WEB-H 15): each question runs in before its answer, in roman 600 as the comparison page's run-ins (WEB-H 16),
-   and the questions are ONE reading column at the measure (WEB-H 16: the two-column grid read as a template). */
-.questions h3 { display: inline; font-size: inherit; font-weight: 600; line-height: inherit; margin: 0 .4em 0 0; text-wrap: wrap; }
-.questions h3 + p { display: inline; }
-.questions p { margin: 0; }
-.questions p + p { margin-top: .75rem; }
+/* --- Questions: one column of folds (WEB 21) --------------------------------------------------
+   Idea E (WEB-H 15/16) set each question as a run-in before its answer, in ONE reading column at the measure; at eleven
+   answers the chapter had become a wall of text (the owner, 5 December 2026). Now each question is the label of a fold
+   (the page's folds below, no script): closed, the chapter is a calm contents list between hairlines; open, the answer
+   reads at the page's own size and leading on the measure. The question stays a real h3 inside its summary. The label
+   is the page's text size in roman 600 (the run-ins' weight), so the list reads as the chapter's content, not as a
+   chapter's footnotes; the folds join hairline to hairline as the Free and Pro rows. A fold that an in-page link
+   targets (#import-faq) carries `open` in the HTML: neither Chrome 158 nor Firefox 161 opens a closed <details> that is
+   itself the fragment's target (WEB 21, round19/frag.py). */
+.questions { margin-top: 3rem; max-width: var(--measure); }
+.questions > .fold { margin: 0; }
+.questions > .fold > summary { font-size: inherit; line-height: 1.4; padding-block: .8rem; }
+.questions h3 { display: inline; font: inherit; letter-spacing: normal; margin: 0; text-wrap: wrap; }
+.questions > .fold > p { font-size: inherit; line-height: inherit; margin: 0; }
+.questions > .fold > p:nth-child(2) { margin-top: .15rem; }
+.questions > .fold > p + p { margin-top: .75rem; }
+.questions > .fold > p:last-child { margin-bottom: 1.5rem; }
 
 
 /* --- The closing ------------------------------------------------------------------------- */
@@ -820,3 +827,8 @@ main { hanging-punctuation: first allow-end; }
 .howto .chapter { padding: 3.5rem 0; }
 @media (min-width: 56.25em) { .howto .chapter { padding: 4.5rem 0; } }
 .chapter .words > p + h3 { margin-top: 2.5rem; }
+
+/* WEB 21b (owner, 5 December 2026): every question is closed. The note's link targets the import ANSWER
+   (#import-faq on its paragraph): Chrome and Firefox open a closed details when the target lies inside its content.
+   The margin keeps the question above the answer in view on arrival. */
+#import-faq { scroll-margin-top: 6rem; }
