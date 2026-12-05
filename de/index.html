@@ -76,6 +76,11 @@
       },
       "publisher": {
         "@id": "https://tobiaskummer.de/#person"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "EUR"
       }
     },
     {
@@ -141,15 +146,7 @@
         },
         {
           "@type": "Question",
-          "name": "Kann ich meine Leseliste aus Pocket, Instapaper oder Omnivore mitnehmen?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Ribband übernimmt die Links aus ihren Exportdateien, mit Titel, Datum und Schlagwörtern, Gelesenes und Ungelesenes getrennt, und Favoriten, wo die Datei sie kennzeichnet. Instapaper exportiert deine Liste auf seiner Website unter Einstellungen als CSV-Datei. Deine Markierungen aus Pocket kommen auch mit, aus Omnivore dazu die Artikeltexte und Markierungen. Auch die Lesezeichendatei deines Browsers lässt sich importieren. Ordner aus dem Browser können zu Regalen werden."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Läuft Ribband auf einem E-Reader?",
+          "name": "Kann ich meine Leseliste aus Pocket, Instapaper oder Omnivore mitnehmen? Ribband übernimmt die Links aus ihren Exportdateien, mit Titel, Datum und Schlagwörtern, Gelesenes und Ungelesenes getrennt, und Favoriten, wo die Datei sie kennzeichnet. Instapaper exportiert deine Liste auf seiner Website unter Einstellungen als CSV-Datei. Deine Markierungen aus Pocket kommen auch mit, aus Omnivore dazu die Artikeltexte und Markierungen. Auch die Lesezeichendatei deines Browsers lässt sich importieren. Ordner aus dem Browser können zu Regalen werden. Läuft Ribband auf einem E-Reader?",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "Ribband läuft auf Android-E-Readern. Der E-Ink-Modus zeigt Schwarz auf Weiß ohne Animation, blättert in Seiten statt zu scrollen, und Blätter- und Lautstärketasten blättern um. Pro und die Synchronisierung brauchen Google Play, das vielen E-Readern fehlt. Für einen Kindle sendest du einen Artikel als EPUB."
@@ -507,55 +504,55 @@
         </div>
       </div>
       <div class="questions">
-        <div>
-          <h3>Brauche ich ein Konto?</h3>
+        <details class="fold">
+          <summary><h3>Brauche ich ein Konto?</h3></summary>
           <p>Nein. <span>Es gibt keine Registrierung und keinen Server, bei dem du dich anmelden müsstest.</span> Deine Bibliothek bleibt auf deinem Gerät; die Synchronisierung läuft, wenn du sie willst, über <span class="nb">Google Drive</span>.</p>
-        </div>
-        <div>
-          <h3>Funktioniert die App offline?</h3>
+        </details>
+        <details class="fold">
+          <summary><h3>Funktioniert die App offline?</h3></summary>
           <p>Ja. Speichern geht ohne Netz; der Text kommt, sobald du wieder online bist. Danach liest du den Artikel offline, mit seinen Bildern. Was kein Artikel ist, wird als Karte aufgehoben: Die Karte ist auch offline da, ihre Seite öffnet sich, wenn du online bist.</p>
-        </div>
-        <div>
-          <h3>Kann Ribband Pocket ersetzen?</h3>
+        </details>
+        <details class="fold">
+          <summary><h3>Kann Ribband Pocket ersetzen?</h3></summary>
           <p>Für das Aufheben und Lesen deiner Liste ja. Du speicherst aus dem Teilen-Menü auf dem Handy oder mit der Browser-Erweiterung am Computer, liest Artikel offline als klaren Text, hebst jeden anderen Link als Karte auf und ordnest mit Schlagwörtern, Favoriten, Archiv und Volltextsuche; mit Pro lässt du dir Artikel vorlesen. Deine Pocket-Exportdatei lässt sich importieren.</p>
           <p>Was Ribband nicht hat: eine Web-Version und empfohlene Artikel. Die App läuft nur auf Android und ohne Konto; ein zweites Android-Gerät gleicht sich über <span class="nb">Google Drive</span> ab.</p>
-        </div>
-        <div>
-          <h3>Ist Ribband eine Alternative zu Instapaper oder <span class="nb">Readwise Reader</span>?</h3>
+        </details>
+        <details class="fold">
+          <summary><h3>Ist Ribband eine Alternative zu Instapaper oder <span class="nb">Readwise Reader</span>?</h3></summary>
           <p>Wenn du auf Android liest, ja. Beide sind Dienste mit einem Konto. Instapaper lässt sich kostenlos nutzen; Volltextsuche, unbegrenzte Notizen und die Kindle-Anbindung gibt es dort mit Premium, einem Abo. <span class="nb">Readwise Reader</span> gehört nach einer kostenlosen Testzeit zu einem Readwise-Abo (so stand es am 25.&nbsp;November 2026 auf ihren Websites).</p>
           <p>Ribband hat kein Konto: Deine Bibliothek liegt auf deinem Gerät und, mit Synchronisierung, in <span class="nb">Google Drive</span>. Volltextsuche, E‑Ink-Modus, Import und Export sind kostenlos, und Pro ist ein einmaliger Kauf, kein Abo.</p>
           <p>Was Ribband nicht hat: eine App für iOS oder eine Web-App (es läuft nur auf Android), Feeds oder Newsletter, KI-Zusammenfassungen und einen Abgleich von Markierungen mit anderen Diensten. Die <a href="/ribband/de/vergleich.html">Vergleichsseite</a> stellt Ribband neben weitere Apps zum späteren Lesen.</p>
-        </div>
-        <div>
-          <h3>Gibt es eine Browser-Erweiterung?</h3>
+        </details>
+        <details class="fold">
+          <summary><h3>Gibt es eine Browser-Erweiterung?</h3></summary>
           <p>Eine kostenlose für Chrome, Edge, Brave, Opera und Vivaldi und eine für Firefox. Ein Klick speichert die Seite, die du gerade liest, über <span class="nb">Google Drive</span> in Ribband auf deinem Handy; die Synchronisierung muss dafür eingeschaltet sein.</p>
           <p>Die Seite kommt so an, wie dein Browser sie geladen hatte, ohne das, was du hineingetippt hast. Die Bilder lädt dein Handy von der Website, darum kann ein Bild fehlen, das die Website nur angemeldeten Lesern zeigt.</p>
-        </div>
-        <div id="import-faq">
-          <h3>Kann ich meine Leseliste aus Pocket, Instapaper oder Omnivore mitnehmen?</h3>
-          <p>Ribband übernimmt die Links aus ihren Exportdateien, mit Titel, Datum und Schlagwörtern, Gelesenes und Ungelesenes getrennt, und Favoriten, wo die Datei sie kennzeichnet. <span>Instapaper exportiert deine Liste auf seiner Website unter Einstellungen als CSV-Datei.</span> Deine Markierungen aus Pocket kommen auch mit, aus Omnivore dazu die Artikeltexte und Markierungen. Auch die Lesezeichendatei deines Browsers lässt sich importieren. <span>Ordner aus dem Browser können zu Regalen werden.</span></p>
-        </div>
-        <div>
-          <h3>Läuft Ribband auf einem E‑Reader?</h3>
+        </details>
+        <details class="fold">
+          <summary><h3>Kann ich meine Leseliste aus Pocket, Instapaper oder Omnivore mitnehmen?</h3></summary>
+          <p id="import-faq">Ribband übernimmt die Links aus ihren Exportdateien, mit Titel, Datum und Schlagwörtern, Gelesenes und Ungelesenes getrennt, und Favoriten, wo die Datei sie kennzeichnet. <span>Instapaper exportiert deine Liste auf seiner Website unter Einstellungen als CSV-Datei.</span> Deine Markierungen aus Pocket kommen auch mit, aus Omnivore dazu die Artikeltexte und Markierungen. Auch die Lesezeichendatei deines Browsers lässt sich importieren. <span>Ordner aus dem Browser können zu Regalen werden.</span></p>
+        </details>
+        <details class="fold">
+          <summary><h3>Läuft Ribband auf einem E‑Reader?</h3></summary>
           <p>Ribband läuft auf Android-E‑Readern. Der E‑Ink-Modus zeigt Schwarz auf Weiß ohne Animation, blättert in Seiten statt zu scrollen, und Blätter- und Lautstärketasten blättern um. Pro und die Synchronisierung brauchen <span class="nb">Google Play</span>, das vielen E‑Readern fehlt. <span>Für einen Kindle <a href="/ribband/de/kindle.html">sendest du einen Artikel als EPUB</a>.</span></p>
-        </div>
-        <div>
-          <h3>Was ist die wöchentliche Ausgabe?</h3>
+        </details>
+        <details class="fold">
+          <summary><h3>Was ist die wöchentliche Ausgabe?</h3></summary>
           <p>Eine Auswahl aus deinem Eingang, einmal pro Woche auf deinem Gerät zusammengestellt: drei bis sechs Artikel, die du noch nicht zu Ende gelesen hast, mit Titelseite und Inhalt, passend zu der Lesezeit, die du einstellst. Die ersten drei Ausgaben sind kostenlos. Danach gehört die wöchentliche Ausgabe zu Pro.</p>
-        </div>
-        <div>
-          <h3>Was kostet die App?</h3>
+        </details>
+        <details class="fold">
+          <summary><h3>Was kostet die App?</h3></summary>
           <p>Ribband ist kostenlos, zum Laden und zum Benutzen, und ohne Werbung. Pro ist ein freiwilliger, einmaliger Kauf über <span class="nb">Google Play</span>, kein Abo.</p>
-        </div>
-        <div>
-          <h3>Wo liegen meine Daten?</h3>
+        </details>
+        <details class="fold">
+          <summary><h3>Wo liegen meine Daten?</h3></summary>
           <p>Auf deinem Gerät, und in einem versteckten Ordner in deinem <span class="nb">Google Drive</span>, wenn du die Synchronisierung einschaltest. Exportieren kannst du jederzeit alles in eine Datei.</p>
-        </div>
-        <div>
-          <h3>Was ist, wenn es Ribband nicht mehr gibt?</h3>
+        </details>
+        <details class="fold">
+          <summary><h3>Was ist, wenn es Ribband nicht mehr gibt?</h3></summary>
           <p>Deine Bibliothek liegt auf deinem Gerät und, mit Synchronisierung, in <span class="nb">Google Drive</span>, nicht auf einem Server von mir.</p>
           <p>„Alles exportieren“ schreibt eine Datei mit jedem Link aus Eingang und Archiv als Webseite und als Markdown-Datei, die jeder Browser und jeder Texteditor öffnet, dazu eine README-Datei, die sagt, was wo liegt. <span>In der Datei stehen auch deine Schlagwörter, Regale und Lesepositionen.</span> Das <a href="/ribband/export-format.html" hreflang="en">Format dieser Datei</a> ist vollständig beschrieben, auf Englisch.</p>
-        </div>
+        </details>
       </div>
     </div>
   </section>
