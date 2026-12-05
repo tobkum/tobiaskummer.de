@@ -799,6 +799,13 @@ main { hanging-punctuation: first allow-end; }
 .moving .fold { margin: .25rem 0 .35rem; }
 .moving .fold > p { margin: 0 0 .6rem; }
 .moving .fold > p:nth-child(2) { margin-top: .25rem; }
+/* WEB 20: on a phone the German note stood 358 px tall at 390 px (English 308). Below 600 px its text is one step
+   smaller (15 px, the header links' size on the narrowest phones) at leading 1.5, its head 8 px above the text:
+   German 315 px at 390 and 337 at 320, English 292 and 315. From 600 px nothing changes. */
+@media (max-width: 37.49875em) {
+  .moving h2 { margin-bottom: .5rem; }
+  .moving p { font-size: .9375rem; line-height: 1.5; }
+}
 @supports selector(::details-content) {
   @media (min-width: 37.5em) {
     .moving .fold { border: 0; margin: 0; }
