@@ -33,6 +33,7 @@
 <link rel="stylesheet" href="/ribband/style.css">
 <link rel="preload" href="/ribband/fonts/Literata-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/ribband/fonts/Literata-Italic-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/ribband/fonts/Literata-SC-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -219,12 +220,11 @@
         </div>
         <p class="facts">For Android. Free, with one optional purchase. <span class="nb">In English and German.</span></p>
       </div>
-      <figure class="plate first">
-        <picture>
-          <source srcset="/ribband/bilder/inbox-dark.webp" media="(prefers-color-scheme: dark)">
-          <img src="/ribband/bilder/inbox.webp" width="540" height="895" alt="The Inbox in the light theme, under its gold ribbon: the navy band of Edition No. 12, Five articles for Sunday; below it Today, with two saves and their minutes and pictures, one of them a video; and the first save of Yesterday.">
-        </picture>
-        <figcaption>The Inbox. The navy band at its top is the weekly Edition.</figcaption>
+      <figure class="plate cover">
+        <picture><source media="(max-width: 599.98px)" srcset="/ribband/bilder/reader-phone.webp" width="720" height="795"><img class="day" src="/ribband/bilder/reader.webp" width="848" height="1504" alt="The first page of a saved article in the reader, in the light look: its source, Field &amp; Furrow, the title The last summer of the travelling threshers, the summary, the author and 16 min read, a picture of a wheat field and a farm under a low sun with its caption, and the start of the text under a large initial."></picture>
+        <picture><source media="(max-width: 599.98px)" srcset="/ribband/bilder/reader-dark-phone.webp" width="720" height="795"><img class="night" src="/ribband/bilder/reader-dark.webp" width="848" height="1504" alt="The first page of a saved article in the reader, in the dark look: its source, Field &amp; Furrow, the title The last summer of the travelling threshers, the summary, the author and 16 min read, a picture of a wheat field and a farm under a low sun with its caption, and the start of the text under a large initial." loading="lazy"></picture>
+        <picture><source media="(max-width: 599.98px)" srcset="/ribband/bilder/reader-e-ink-phone.webp" width="720" height="750"><img class="ink" src="/ribband/bilder/reader-e-ink.webp" width="848" height="1449" alt="The first page of a saved article in the reader, in the e-ink look, black on white: its source, Field &amp; Furrow, the title The last summer of the travelling threshers, the summary, the author and 16 min read, the picture of the wheat field in greyscale with its caption, and the start of the text under a large initial." loading="lazy"></picture>
+        <figcaption>A saved article, opened in the reader.</figcaption>
       </figure>
       <p class="lead">Ribband is a read‑later app for Android. Share a link from any app and it is in your Inbox. An article is kept as text with its pictures, to read offline. Other links, such as videos, are kept as cards. Ribband needs no account. Sync is optional and uses your own Google account.</p>
     </div>
@@ -232,7 +232,7 @@
 
   <section id="keeping" class="chapter">
     <div class="wrap">
-      <div class="row">
+      <div class="row saving">
         <p class="rail" aria-hidden="true">1</p>
         <div class="words">
           <h2>Share a link, and it is kept</h2>
@@ -240,11 +240,14 @@
         </div>
         <div class="plates">
           <figure class="plate slip">
-            <picture>
-              <source srcset="/ribband/bilder/saved-to-inbox-dark.webp" media="(prefers-color-scheme: dark)">
-              <img src="/ribband/bilder/saved-to-inbox.webp" width="540" height="302" alt="The note that confirms a save: Saved to Inbox, the article’s title and source, and the three actions Undo, Tag and Shelf." loading="lazy">
-            </picture>
+            <img class="day" src="/ribband/bilder/saved-to-inbox.webp" width="540" height="302" alt="The note that confirms a save: Saved to Inbox, the article’s title and source, and the three actions Undo, Tag and Shelf." loading="lazy">
+            <img class="night" src="/ribband/bilder/saved-to-inbox-dark.webp" width="540" height="302" alt="The note that confirms a save: Saved to Inbox, the article’s title and source, and the three actions Undo, Tag and Shelf." loading="lazy">
             <figcaption>After a save: the title, with Undo, Tag and Shelf.</figcaption>
+          </figure>
+          <figure class="plate inbox" data-draft="1">
+            <img class="day" src="/ribband/bilder/inbox.webp" width="540" height="810" alt="The Inbox in the light theme, under its gold ribbon: first the started article, with its minutes left; below it Today, with one save, a video, its minutes and its picture; and the first two saves of Yesterday." loading="lazy">
+            <img class="night" src="/ribband/bilder/inbox-dark.webp" width="540" height="810" alt="The Inbox in the dark theme, under its gold ribbon: first the started article, with its minutes left; below it Today, with one save, a video, its minutes and its picture; and the first two saves of Yesterday." loading="lazy">
+            <figcaption>The Inbox, with the article you are reading at its top.</figcaption>
           </figure>
         </div>
       </div>
@@ -261,9 +264,8 @@
           <!-- /erweiterung kapitel -->
         </div>
         <div class="plates">
-          <!-- To be replaced: the extension's window in its new look (another repository). -->
           <figure class="plate popup">
-            <img src="/ribband/bilder/extension-saved.webp" width="540" height="589" alt="The extension’s window after a save: Saved, the article about the moving cliffs from coastline.example, the tags coast and long reads, Favourites and the shelf Coast walks, the note that your phone saves the page at its next sync, and the actions Undo, Tag and Shelf." loading="lazy">
+            <img src="/ribband/bilder/extension-saved.webp" width="540" height="480" alt="The extension’s window after a save: Saved, the article The last summer of the travelling threshers from fieldandfurrow.example, the note that your phone saves it at its next sync and that this is quickest if you open Ribband, the actions Undo, Tag and Shelf, and under them the signed-in account with What this sends and Sign out." loading="lazy">
             <figcaption>The extension’s window after a save.</figcaption>
           </figure>
         </div>
@@ -275,10 +277,8 @@
         </div>
         <div class="plates">
           <figure class="plate">
-            <picture>
-              <source srcset="/ribband/bilder/shelves-dark.webp" media="(prefers-color-scheme: dark)">
-              <img src="/ribband/bilder/shelves.webp" width="540" height="1170" alt="The Shelves tab: Favourites first, then shelves named Recipes, Garden through the year, For Jonas and Film photography, each with its count and the first titles on it." loading="lazy">
-            </picture>
+            <img class="day" src="/ribband/bilder/shelves.webp" width="540" height="1170" alt="The Shelves tab: Favourites first, then shelves named Recipes, Garden through the year, For Jonas and Film photography, each with its count and the first titles on it." loading="lazy">
+            <img class="night" src="/ribband/bilder/shelves-dark.webp" width="540" height="1170" alt="The Shelves tab: Favourites first, then shelves named Recipes, Garden through the year, For Jonas and Film photography, each with its count and the first titles on it." loading="lazy">
             <figcaption>Shelves, each with what stands on it.</figcaption>
           </figure>
         </div>
@@ -287,10 +287,8 @@
         </div>
         <div class="plates">
           <figure class="plate">
-            <picture>
-              <source srcset="/ribband/bilder/full-text-search-dark.webp" media="(prefers-color-scheme: dark)">
-              <img src="/ribband/bilder/full-text-search.webp" width="540" height="954" alt="Full-text search for the word night: six results from the Inbox and the Archive, with the matching words marked in the titles and in passages from inside the articles." loading="lazy">
-            </picture>
+            <img class="day" src="/ribband/bilder/full-text-search.webp" width="540" height="954" alt="Full-text search for the word night: six results from the Inbox and the Archive, with the matching words marked in the titles and in passages from inside the articles." loading="lazy">
+            <img class="night" src="/ribband/bilder/full-text-search-dark.webp" width="540" height="954" alt="Full-text search for the word night: six results from the Inbox and the Archive, with the matching words marked in the titles and in passages from inside the articles." loading="lazy">
             <figcaption>Search for the word night, with the matches marked.</figcaption>
           </figure>
         </div>
@@ -305,23 +303,23 @@
         <div class="words head">
           <h2>Reading</h2>
         </div>
-        <div class="plates looks" role="group" aria-label="The same article in three looks">
+        <div class="plates looks" role="group" aria-labelledby="three-looks">
           <figure class="plate">
             <img src="/ribband/bilder/article-light.webp" width="540" height="880" alt="The first page of an article in the light look: its source, Field &amp; Furrow, its title, The last summer of the travelling threshers, the summary, the author and the reading time, a picture of a field and a farm under a low sun with its caption, and the start of the text." loading="lazy">
-            <figcaption><b>Light</b> Dark text on paper.</figcaption>
+            <figcaption><input class="look" type="radio" name="look" id="look-light"><label for="look-light"><b>Light</b> Dark text on paper.</label></figcaption>
           </figure>
           <figure class="plate">
             <img src="/ribband/bilder/article-dark.webp" width="540" height="880" alt="The same page in the dark look: pale text on a near-black page, the picture in its colours." loading="lazy">
-            <figcaption><b>Dark</b> Light text on a dark page.</figcaption>
+            <figcaption><input class="look" type="radio" name="look" id="look-dark"><label for="look-dark"><b>Dark</b> Light text on a dark page.</label></figcaption>
           </figure>
           <figure class="plate">
             <img src="/ribband/bilder/article-e-ink.webp" width="540" height="880" alt="The same page in the e-ink look: black on white, the picture in greyscale." loading="lazy">
-            <figcaption><b>E‑ink</b> Black on white, in pages.</figcaption>
+            <figcaption><input class="look" type="radio" name="look" id="look-eink"><label for="look-eink"><b>E‑ink</b> Black on white, in pages.</label></figcaption>
           </figure>
         </div>
         <div class="words body">
           <p>Text comes in seven sizes, with three line spacings and three widths, set in Literata, <span class="nb">Source Sans</span> or <span class="nb">Atkinson Hyperlegible</span>. Ribband remembers where you stopped in every article.</p>
-          <p>There are three looks: Light, Dark and <span class="nb">E‑ink</span>. Light and Dark can also follow your phone’s setting.</p>
+          <p id="three-looks">There are three looks: Light, Dark and <span class="nb">E‑ink</span>. Light and Dark can also follow your phone’s setting.</p>
           <p>Open an article from a search result, and a find line shows your search word, the match you are at and how many there are, with keys for the previous and the next match. If the word was only in the title, the site or the tags, the line says “not in the text”.</p>
           <p>On a tablet or an unfolded phone the tabs move to a rail at the side, and on a wide screen the list and the open article stand side by side.</p>
         </div>
@@ -351,34 +349,30 @@
         </div>
         <div class="words body">
           <p>Once a week an Edition is put together from your Inbox: three to six articles you have saved and not yet finished, with a cover and a contents page, sized to the reading time you choose.</p>
-          <p>The articles are chosen by fixed rules. An article you have started comes first, a long read stands in the middle and the shortest comes last. No two articles come from the same publication. The contents page says why each article is there, such as “The long read this week” or “Fits the reading time”. An article you swap out is not chosen again for eight weeks.</p>
-          <p>It comes on Sunday, or on the day you pick, and is ready the first time you open the app that day. If you want, a notification tells you at an hour you choose.</p>
-          <p>In its settings you choose the day, a reading time of 20, 30, 45, 60 or 90 minutes, shelves that always give one article and shelves it leaves out. In an Edition you can remove an article or swap it for another.</p>
-          <p>An Edition can also go to your e‑reader as one book, with its cover, its contents and its articles. The book reads without a connection. With sync on, your other devices get the same Edition.</p>
-          <p class="rule">The first three Editions are free. After that, the weekly Edition is part of Pro.</p>
+          <div class="cols">
+            <p>The articles are chosen by fixed rules. An article you have started comes first, a long read stands in the middle and the shortest comes last. No two articles come from the same publication. The contents page says why each article is there, such as “The long read this week” or “Fits the reading time”. An article you swap out is not chosen again for eight weeks.</p>
+            <p>It comes on Sunday, or on the day you pick, and is ready the first time you open the app that day. If you want, a notification tells you at an hour you choose.</p>
+            <p>In its settings you choose the day, a reading time of 20, 30, 45, 60 or 90 minutes, shelves that always give one article and shelves it leaves out. In an Edition you can remove an article or swap it for another.</p>
+            <p>An Edition can also go to your e‑reader as one book, with its cover, its contents and its articles. The book reads without a connection. With sync on, your other devices get the same Edition.</p>
+          </div>
         </div>
         <div class="plates pages">
-          <figure class="plate">
-            <picture>
-              <source srcset="/ribband/bilder/edition-cover-dark.webp" media="(prefers-color-scheme: dark)">
-              <img src="/ribband/bilder/edition-cover.webp" width="540" height="1170" alt="The cover of Edition No. 12 on navy: a gold ribbon beside the large numeral 12, the date, Five articles, 47 minutes, and the five titles with their minutes." loading="lazy">
-            </picture>
+          <figure class="plate" data-draft="1">
+            <img class="day" src="/ribband/bilder/edition-cover.webp" width="540" height="1200" alt="The cover of Edition No. 12 on navy: a gold ribbon beside the large numeral 12, the date, Five articles, 52 minutes, and the five titles with their minutes." loading="lazy">
+            <img class="night" src="/ribband/bilder/edition-cover-dark.webp" width="540" height="1200" alt="The cover of Edition No. 12 on navy: a gold ribbon beside the large numeral 12, the date, Five articles, 52 minutes, and the five titles with their minutes." loading="lazy">
             <figcaption>The cover.</figcaption>
           </figure>
-          <figure class="plate">
-            <picture>
-              <source srcset="/ribband/bilder/edition-contents-dark.webp" media="(prefers-color-scheme: dark)">
-              <img src="/ribband/bilder/edition-contents.webp" width="540" height="1170" alt="The contents of Edition No. 12: each article with its number, its publication, why it was chosen and its minutes, the started one marked with a small ribbon, and the key Open article 1 at the foot." loading="lazy">
-            </picture>
+          <figure class="plate" data-draft="1">
+            <img class="day" src="/ribband/bilder/edition-contents.webp" width="540" height="1200" alt="The contents of Edition No. 12: each article with its number, its publication, why it was chosen and its minutes, the first one marked with a small ribbon, and the key Open article 1 at the foot." loading="lazy">
+            <img class="night" src="/ribband/bilder/edition-contents-dark.webp" width="540" height="1200" alt="The contents of Edition No. 12: each article with its number, its publication, why it was chosen and its minutes, the first one marked with a small ribbon, and the key Open article 1 at the foot." loading="lazy">
             <figcaption>The contents, with the reason for each article.</figcaption>
           </figure>
           <figure class="plate">
-            <picture>
-              <source srcset="/ribband/bilder/edition-end-dark.webp" media="(prefers-color-scheme: dark)">
-              <img src="/ribband/bilder/edition-end.webp" width="540" height="1170" alt="The last page of Edition No. 12 on navy, beside a gold ribbon: That’s the Edition., the five titles, The next Edition comes on Sunday 6 December, The five articles stay in your Inbox until you archive them, and the keys Back to the Inbox and Archive all five." loading="lazy">
-            </picture>
+            <img class="day" src="/ribband/bilder/edition-end.webp" width="540" height="1200" alt="The last page of Edition No. 12 on navy, beside a gold ribbon: That’s the Edition., the five titles, The next Edition comes on Sunday 6 December, The five articles stay in your Inbox until you archive them, and the keys Back to the Inbox and Archive all five." loading="lazy">
+            <img class="night" src="/ribband/bilder/edition-end-dark.webp" width="540" height="1200" alt="The last page of Edition No. 12 on navy, beside a gold ribbon: That’s the Edition., the five titles, The next Edition comes on Sunday 6 December, The five articles stay in your Inbox until you archive them, and the keys Back to the Inbox and Archive all five." loading="lazy">
             <figcaption>The last page of each Edition, with the date of the next.</figcaption>
           </figure>
+          <p class="rule">The first three Editions are free. After that, the weekly Edition is part of Pro.</p>
         </div>
       </div>
     </div>
@@ -407,17 +401,13 @@
         </div>
         <div class="plates library">
           <figure class="plate">
-            <picture>
-              <source srcset="/ribband/bilder/about-your-data-dark.webp" media="(prefers-color-scheme: dark)">
-              <img src="/ribband/bilder/about-your-data.webp" width="540" height="1020" alt="The app’s page About your data, in its settings: Where your library is kept, Everything you save is stored on this device, there is no account, and nothing you save or read is sent to Ribband’s developer; and If you turn on sync, the hidden folder in your own Google Drive." loading="lazy">
-            </picture>
+            <img class="day" src="/ribband/bilder/about-your-data.webp" width="540" height="1020" alt="The app’s page About your data, in its settings: Where your library is kept, Everything you save is stored on this device, there is no account, and nothing you save or read is sent to Ribband’s developer; and If you turn on sync, the hidden folder in your own Google Drive." loading="lazy">
+            <img class="night" src="/ribband/bilder/about-your-data-dark.webp" width="540" height="1020" alt="The app’s page About your data, in its settings: Where your library is kept, Everything you save is stored on this device, there is no account, and nothing you save or read is sent to Ribband’s developer; and If you turn on sync, the hidden folder in your own Google Drive." loading="lazy">
             <figcaption>The same, in the app: Settings, About your data.</figcaption>
           </figure>
           <figure class="plate import">
-            <picture>
-              <source srcset="/ribband/bilder/import-and-export-dark.webp" media="(prefers-color-scheme: dark)">
-              <img src="/ribband/bilder/import-and-export.webp" width="540" height="1031" alt="The app’s page Import and export: under Import, that it brings your list from Pocket, Instapaper or Omnivore, your browser’s bookmarks or Ribband’s own export, unread links to the Inbox and read ones to the Archive, and that nothing is added twice; the key Choose a file, and where to find your file." loading="lazy">
-            </picture>
+            <img class="day" src="/ribband/bilder/import-and-export.webp" width="540" height="1031" alt="The app’s page Import and export: under Import, that it brings your list from Pocket, Instapaper or Omnivore, your browser’s bookmarks or Ribband’s own export, unread links to the Inbox and read ones to the Archive, and that nothing is added twice; the key Choose a file, and where to find your file." loading="lazy">
+            <img class="night" src="/ribband/bilder/import-and-export-dark.webp" width="540" height="1031" alt="The app’s page Import and export: under Import, that it brings your list from Pocket, Instapaper or Omnivore, your browser’s bookmarks or Ribband’s own export, unread links to the Inbox and read ones to the Archive, and that nothing is added twice; the key Choose a file, and where to find your file." loading="lazy">
             <figcaption>Import and export, in the app’s settings.</figcaption>
           </figure>
         </div>

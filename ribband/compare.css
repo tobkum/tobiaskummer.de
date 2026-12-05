@@ -75,3 +75,14 @@ main .app.own h2 { font-weight: 600; }
 .fits li + li { border-top: 1px solid var(--hairline); }
 .fits strong { font-weight: 600; }
 @media (prefers-color-scheme: dark) { .fits h2 { border-bottom-color: var(--ink2); } .fits > div, .fits ul { border-bottom-color: var(--hairline); } }
+
+/* --- The first screen's plate (WEB-H 16) --------------------------------------------------------
+   From 1024 px the opening carries one plate, the Inbox as on the product page, in the plate column beside the
+   headline and the lead, so the first screen is not words beside a blank half. Below 1024 px it is left out: on a
+   phone and a tablet the page goes straight from its lead to its chapters (a hidden lazy picture is not fetched). */
+.opening.place .wrap > .plate { display: none; }
+@media (min-width: 1024px) {
+  .opening.place .wrap { grid-template-rows: auto auto auto 1fr; }
+  .opening.place .wrap > .plate { display: block; grid-column: plate; grid-row: 2 / span 3; width: var(--p);
+    justify-self: end; margin-top: 1.4rem; }
+}
