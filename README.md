@@ -18,7 +18,7 @@ dem Zweig `pages`, den dort `git subtree split --prefix=store/pages -b pages` er
     git subtree pull --prefix=probe    D:/PyDev/games/probe            pages --squash
     git subtree pull --prefix=asterism D:/PyDev/games/asterism         pages --squash
     git subtree pull --prefix=masinop  D:/PyDev/apps/ph-money-tracker pages --squash
-    git subtree pull --prefix=ribband  D:/PyDev/rl/main               pages --squash
+    git subtree pull --prefix=ribband  D:/PyDev/ReadLater               pages --squash
 
 Probe enthält nur die Datenschutzerklärung, englisch (`privacy.html`, die Adresse für Google Play)
 und deutsch (`datenschutz.html`). Asterism dazu seit 04.11.2026 ein Pressekit (`press.html`, englisch,
