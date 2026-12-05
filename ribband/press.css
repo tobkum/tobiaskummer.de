@@ -3,8 +3,7 @@
    the fact sheet as a ruled list, the pictures as plates with a 1 px edge, the icon and the mark on their grounds,
    and the colours. Nothing here is loaded by the product page.
 
-   The press screenshots, the icon and the zips are the older look's until presse.py makes them anew from the 1.1
-   build (marked in press.html); the two marks shown are H's. */
+   The screenshots, the icon and the zips are the final 1.1 store set and the flat H brand files (presse.py, WEB-H 18). */
 
 /* --- The opening: the three badges in one row as on the product page, the extension's line under them --- */
 
@@ -49,8 +48,18 @@
 #images .row + h3 { margin-top: 3.5rem; }
 .bilder { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 1rem; margin: 0; }
 @media (min-width: 600px) { .bilder { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2.5rem var(--gap); } }
-.bilder.quer { grid-template-columns: minmax(0, 1fr); }
-@media (min-width: 600px) { .bilder.quer { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* The large screens have four shapes, two rows of two. From 600 px each picture of a row grows by its width to height,
+   so both stand equally high (tablet 16:9 beside the unfolded 4:3, then the square beside the folded 10:16); below,
+   one under the other. */
+.bilder.gross { display: flex; flex-direction: column; gap: 2rem var(--gap); }
+.bilder.gross + .bilder.gross { margin-top: 2.5rem; }
+@media (min-width: 600px) {
+  .bilder.gross { flex-direction: row; }
+  .bilder.gross figure { flex: 1 1 0; min-width: 0; }
+  .bilder.gross .r16x9 { flex-grow: 1.7778; }
+  .bilder.gross .r4x3 { flex-grow: 1.3333; }
+  .bilder.gross .r10x16 { flex-grow: .625; }
+}
 .bilder figure, .marken figure { margin: 0; }
 .bilder .screen { display: block; width: 100%; height: auto; border: 1px solid var(--hairline); }
 .bilder figcaption, .marken figcaption { font-style: italic; font-size: .9375rem; line-height: 1.45; color: var(--ink2);
