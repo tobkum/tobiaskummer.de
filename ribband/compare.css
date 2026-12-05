@@ -26,14 +26,14 @@
 /* Names are never broken inside a word ("Instapaper", "Raindrop.io"). */
 .vergleich thead th { overflow-wrap: normal; hyphens: manual; }
 .vergleich tbody th { font-weight: 600; padding-left: 0; }
-@media (min-width: 1360px) { .vergleich thead td { width: calc(var(--rail) + var(--gap) - .875rem); } }
+@media (min-width: 85em) { .vergleich thead td { width: calc(var(--rail) + var(--gap) - .875rem); } }
 /* Ribband's column: the first, its name in 600; no frame (WEB-H 8). */
 .vergleich thead .own { font-weight: 600; }
 
 /* --- One block per app, below 60rem ------------------------------------------------------------ */
 
 .apps { display: grid; grid-template-columns: minmax(0, 1fr); gap: 3rem var(--gap); }
-@media (min-width: 600px) { .apps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 37.5em) { .apps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .app { border-top: 1px solid var(--ink); padding-top: 1rem; }
 main .app h2 { font-size: 1.5rem; font-weight: 400; line-height: 1.2; margin: 0; }
 main .app.own h2 { font-weight: 600; }
@@ -57,7 +57,7 @@ main .app.own h2 { font-weight: 600; }
 .fits > div { display: flex; flex-direction: column; border-bottom: 1px solid var(--ink2); }
 /* Side by side from 760 px: the two heads share the first grid row and the two lists the second, so the heads' rules
    stand level and the lists end on one line whatever the heads' lengths. */
-@media (min-width: 760px) {
+@media (min-width: 47.5em) {
   .fits { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto 1fr; row-gap: 0; }
   .fits > div { display: contents; }
   .fits > div > * { grid-column: 1; }
@@ -65,8 +65,8 @@ main .app.own h2 { font-weight: 600; }
   .fits h2 { grid-row: 1; align-self: end; }
   .fits ul { grid-row: 2; align-self: start; border-bottom: 1px solid var(--ink2); }
 }
-@media (min-width: 1024px) { .row > .fits { grid-column: text / end; } }
-@media (min-width: 1360px) { .row > .fits { grid-row: 1; } }
+@media (min-width: 64em) { .row > .fits { grid-column: text / end; } }
+@media (min-width: 85em) { .row > .fits { grid-row: 1; } }
 /* The two heads at the chapter heading's size, as every chapter's (WEB-H 8). */
 .chapter .fits h2 { margin: 0; padding-bottom: 1rem;
                     border-bottom: 1px solid var(--ink); }
@@ -81,7 +81,7 @@ main .app.own h2 { font-weight: 600; }
    headline and the lead, so the first screen is not words beside a blank half. Below 1024 px it is left out: on a
    phone and a tablet the page goes straight from its lead to its chapters (a hidden lazy picture is not fetched). */
 .opening.place .wrap > .plate { display: none; }
-@media (min-width: 1024px) {
+@media (min-width: 64em) {
   .opening.place .wrap { grid-template-rows: auto auto auto 1fr; }
   .opening.place .wrap > .plate { display: block; grid-column: plate; grid-row: 2 / span 3; width: var(--p);
     justify-self: end; margin-top: 1.4rem; }

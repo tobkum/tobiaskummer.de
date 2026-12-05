@@ -7,7 +7,7 @@
 
 /* --- The opening: the three badges in one row as on the product page, the extension's line under them --- */
 
-@media (min-width: 1024px) { .opening.place .wrap > .actions { margin-top: 2.5rem; } }
+@media (min-width: 64em) { .opening.place .wrap > .actions { margin-top: 2.5rem; } }
 
 /* --- The fact sheet: terms and entries on hairlines, the terms in a column of their own from 760 px ---- */
 
@@ -27,7 +27,7 @@
 .sheet ul { list-style: none; margin: 0; padding: 0 0 0 1em; }
 .sheet li { text-indent: -1em; }
 .sheet li + li { margin-top: .5rem; }
-@media (min-width: 760px) {
+@media (min-width: 47.5em) {
   /* No column gap: the gap is the entry's own left padding, so each rule runs unbroken under term and entry. */
   .sheet { grid-template-columns: 11rem minmax(0, calc(var(--measure) + var(--gap))); }
   .sheet dd { margin: 0; padding: 1rem 0 1rem var(--gap); border-top: 1px solid var(--hairline); }
@@ -47,13 +47,13 @@
 #images .wrap > h3 { margin-top: 4.5rem; margin-bottom: 1.5rem; }
 #images .row + h3 { margin-top: 3.5rem; }
 .bilder { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 1rem; margin: 0; }
-@media (min-width: 600px) { .bilder { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2.5rem var(--gap); } }
+@media (min-width: 37.5em) { .bilder { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2.5rem var(--gap); } }
 /* The large screens have four shapes, two rows of two. From 600 px each picture of a row grows by its width to height,
    so both stand equally high (tablet 16:9 beside the unfolded 4:3, then the square beside the folded 10:16); below,
    one under the other. */
 .bilder.gross { display: flex; flex-direction: column; gap: 2rem var(--gap); }
 .bilder.gross + .bilder.gross { margin-top: 2.5rem; }
-@media (min-width: 600px) {
+@media (min-width: 37.5em) {
   .bilder.gross { flex-direction: row; }
   .bilder.gross figure { flex: 1 1 0; min-width: 0; }
   .bilder.gross .r16x9 { flex-grow: 1.7778; }
@@ -70,7 +70,7 @@
 
 /* The icon and the mark on their own grounds: paper and the night page (navy is the Edition's, not a ground here). */
 .marken { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem var(--gap); max-width: 15rem; }
-@media (min-width: 600px) { .marken { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 48rem; } }
+@media (min-width: 37.5em) { .marken { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 48rem; } }
 .marken .grund { display: flex; align-items: center; justify-content: center; aspect-ratio: 1 / 1;
                  border: 1px solid var(--hairline); padding: 22%; }
 .marken .grund img { display: block; width: 100%; height: auto; }
@@ -80,7 +80,7 @@
 
 /* Colours: a square swatch with a 1 px edge, its name and value. */
 .farben { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem var(--gap); }
-@media (min-width: 600px) { .farben { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 48rem; } }
+@media (min-width: 37.5em) { .farben { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 48rem; } }
 .farben li { display: flex; align-items: center; gap: 1rem; line-height: 1.35; }
 .farben li > span + span > code { display: block; }
 /* The edge in the secondary ink, so each swatch ends on either ground, also paper on paper and night on night. */
@@ -96,7 +96,7 @@
 
 /* WEB-H 15: on a phone the press page's five links do not fit one line beside the ribbon (the first, "Ribband", ran
    under the ribbon and off the left edge): they wrap, right-aligned, clear of the ribbon. */
-@media (max-width: 559.98px) {
+@media (max-width: 34.99875em) {
   header.site nav { flex-wrap: wrap; justify-content: flex-end; gap: 0 1.125rem; margin-left: calc(var(--rw) + .75rem); }
   header.site nav a { padding: .5rem 0; }
 }

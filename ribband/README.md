@@ -163,15 +163,15 @@ Beide lassen sich vergessen, und beim Vergessen ist im Repo alles grün; dafür 
 `test_veroeffentlicht.py`. Ribband hat keinen Remote für die Seiten, sie gehen wie bei
 Asterism über einen lokalen Zweig `pages`.
 
-1. In diesem Repo, auf `main` (Arbeitskopie `D:/PyDev/rl/main`), nach Erzeuger und
+1. In diesem Repo, auf `main` (Arbeitskopie `D:/PyDev/ReadLater`), nach Erzeuger und
    Wachen:
 
        git subtree split --prefix=store/pages -b pages
 
 2. Im Site-Repo `D:/PyDev/tobiaskummer.de`, **beim ersten Mal** `add`, danach `pull`:
 
-       git subtree add  --prefix=ribband D:/PyDev/rl/main pages --squash
-       git subtree pull --prefix=ribband D:/PyDev/rl/main pages --squash
+       git subtree add  --prefix=ribband D:/PyDev/ReadLater pages --squash
+       git subtree pull --prefix=ribband D:/PyDev/ReadLater pages --squash
 
    dann
 
@@ -180,7 +180,7 @@ Asterism über einen lokalen Zweig `pages`.
        git commit -m "Ribband: Datenschutzerklärung, Kauf und Nutzungsbedingungen"
        git push
 
-`D:/PyDev/rl/main` ist die Arbeitskopie, in der `main` ausgecheckt ist (`git worktree list`); der
+`D:/PyDev/ReadLater` ist die Arbeitskopie, in der `main` ausgecheckt ist (`git worktree list`); der
 Zweig `pages` gehört allen Arbeitskopien desselben Repos.
 
 ## Was das Site-Repo einmal braucht
@@ -192,7 +192,7 @@ Zweig `pages` gehört allen Arbeitskopien desselben Repos.
 
 - In `README.md` die Quelle neben Asterism und Masinop:
 
-      git subtree pull --prefix=ribband  D:/PyDev/rl/main      pages --squash
+      git subtree pull --prefix=ribband  D:/PyDev/ReadLater      pages --squash
 
   und ein Satz zum Inhalt: Datenschutzerklärung englisch (`privacy.html`, die Adresse für
   Google Play) und deutsch, Kauf und Erstattung, Nutzungsbedingungen, je als Zwillinge.
