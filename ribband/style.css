@@ -296,6 +296,8 @@ footer.site .wrap > span:first-child a { text-decoration: underline; text-decora
    the top of the picture, and the plate ends above the article's drop cap, so the first screen has one, the lead's. */
 @media (max-width: 37.49875em) {
   .opening .plate.cover { margin-top: 1.75rem; }
+  /* The line under the badges: on a phone each of its sentences on a line of its own, so none breaks after one word. */
+  .opening .facts > span { display: block; }
 }
 @media (min-width: 37.5em) and (max-width: 63.99875em) {
   .opening .plate.cover { display: grid; grid-template-columns: 26.5rem minmax(0, 15rem); column-gap: var(--gap); align-items: end; }
