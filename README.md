@@ -19,6 +19,9 @@ dem Zweig `pages`, den dort `git subtree split --prefix=store/pages -b pages` er
     git subtree pull --prefix=asterism D:/PyDev/games/asterism         pages --squash
     git subtree pull --prefix=masinop  D:/PyDev/apps/ph-money-tracker pages --squash
     git subtree pull --prefix=ribband  D:/PyDev/ReadLater               pages --squash
+    git subtree pull --prefix=klaverjas D:/PyDev/games/card-games      pages-klaverjas --squash
+
+(Klaverjas: das Repo hält mehrere Spiele, darum `git subtree split --prefix=store/pages/klaverjas -b pages-klaverjas`. Seit 09.12.2026 nur die Datenschutzerklärung, englisch `privacy.html`, die Adresse für Google Play, und niederländisch `privacybeleid.html`. Noch nicht in der App-Liste, bis die App erscheint.)
 
 Probe enthält nur die Datenschutzerklärung, englisch (`privacy.html`, die Adresse für Google Play)
 und deutsch (`datenschutz.html`). Asterism dazu seit 04.11.2026 ein Pressekit (`press.html`, englisch,
